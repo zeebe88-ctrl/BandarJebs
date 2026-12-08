@@ -1,0 +1,2503 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070A0F">
+<title>Web Bandar Jebs — Quantitative Institutional Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070A0F;
+  --sf:#0D121B;
+  --sf2:#131A26;
+  --sf3:#192233;
+  --bd:#1E293B;
+  --bd2:#2C3B54;
+  --tx:#F1F5F9;
+  --tx2:#CBD5E1;
+  --mu:#8A99B2;
+  --ac:#06B6D4;
+  --ac-bg:rgba(6,182,212,.12);
+  --on:#042029;
+  --as:#38BDF8;
+  --lo:#A78BFA;
+  --ri:#FBBF24;
+  --fm:#FB7185;
+  --up:#10B981;
+  --up-bg:rgba(16,185,129,.12);
+  --dn:#F43F5E;
+  --dn-bg:rgba(244,63,94,.12);
+  --wn:#F59E0B;
+  --wn-bg:rgba(245,158,11,.12);
+  --sh:0 8px 28px rgba(0,0,0,.45);
+  --r:10px;
+}
+:root[data-theme="light"]{
+  --bg:#F1F5F9;
+  --sf:#FFFFFF;
+  --sf2:#F8FAFC;
+  --sf3:#EFF6FF;
+  --bd:#CBD5E1;
+  --bd2:#94A3B8;
+  --tx:#0F172A;
+  --tx2:#334155;
+  --mu:#64748B;
+  --ac:#0284C7;
+  --ac-bg:rgba(2,132,199,.10);
+  --on:#FFFFFF;
+  --as:#0369A1;
+  --lo:#7C3AED;
+  --ri:#B45309;
+  --fm:#E11D48;
+  --up:#059669;
+  --up-bg:rgba(5,150,105,.10);
+  --dn:#E11D48;
+  --dn-bg:rgba(225,29,72,.10);
+  --wn:#D97706;
+  --wn-bg:rgba(217,119,6,.10);
+  --sh:0 6px 20px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--tx);
+  font:400 13.5px/1.5 'Inter',system-ui,-apple-system,sans-serif;
+  min-height:100vh;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));
+}
+.mono,input,textarea,select,.num{
+  font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  font-variant-numeric:tabular-nums;
+}
+/* Header */
+header{
+  position:sticky;top:0;z-index:20;
+  background:var(--sf);
+  border-bottom:1px solid var(--bd);
+  padding:8px 12px;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:8px;flex:1;min-width:165px}
+.brand-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:var(--ac);box-shadow:0 0 10px var(--ac);flex-shrink:0;
+}
+.brand h1{margin:0;font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.brand small{display:block;font-size:10.5px;color:var(--mu);font-weight:500;line-height:1.1}
+.h-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 8px;border-radius:6px;font-size:11px;font-weight:600;
+  background:var(--sf2);border:1px solid var(--bd);color:var(--tx2);
+}
+.pill.ok{color:var(--up);border-color:rgba(16,185,129,.35);background:var(--up-bg)}
+.pill.wn{color:var(--wn);border-color:rgba(245,158,11,.35);background:var(--wn-bg)}
+.pill.rd{color:var(--dn);border-color:rgba(244,63,94,.35);background:var(--dn-bg)}
+.pill.ac{color:var(--ac);border-color:rgba(6,182,212,.35);background:var(--ac-bg)}
+
+/* Main & Cards */
+main{max-width:1160px;margin:0 auto;padding:12px}
+.cd{
+  background:var(--sf);
+  border:1px solid var(--bd);
+  border-radius:var(--r);
+  padding:14px;
+  margin-bottom:12px;
+}
+.ch{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;margin-bottom:10px;flex-wrap:wrap;
+}
+.ch h2,.ch h3{margin:0;font-size:14px;font-weight:700;letter-spacing:-.01em}
+.sub{font-size:12px;color:var(--mu);margin:0 0 8px}
+
+/* Grids */
+.g-kpi{display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:680px){.g-kpi{grid-template-columns:repeat(4,1fr)}}
+.g2{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:740px){.g2{grid-template-columns:repeat(2,1fr)}}
+.g3{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+
+.kp{
+  background:var(--sf2);border:1px solid var(--bd);
+  border-radius:9px;padding:10px 12px;
+}
+.kp small{display:block;font-size:11px;color:var(--mu);font-weight:500;margin-bottom:2px}
+.kp b{font-size:17px;font-weight:700;display:block}
+.kp span{font-size:11px;color:var(--mu)}
+
+/* Key-value rows */
+.kv{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:8px;padding:5px 0;border-bottom:1px solid var(--bd);font-size:12.5px;
+}
+.kv:last-child{border-bottom:none}
+.kv span{color:var(--mu)}
+.kv b{text-align:right;font-weight:600}
+
+/* Controls */
+button{
+  font:600 12px 'Inter',sans-serif;
+  min-height:36px;padding:0 12px;border-radius:7px;
+  border:1px solid var(--bd2);background:var(--sf2);color:var(--tx);
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  transition:border-color .15s,background .15s,opacity .15s;
+}
+button:hover{border-color:var(--ac)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.b1{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700}
+.b1:hover{opacity:.92}
+.bx{color:var(--dn);border-color:rgba(244,63,94,.45);background:var(--dn-bg)}
+.cp{min-height:30px;padding:0 10px;border-radius:15px;font-size:11.5px}
+.cp[aria-pressed="true"]{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:8px}
+
+label{display:block;font-size:11.5px;color:var(--mu);font-weight:500}
+input,select,textarea{
+  width:100%;min-height:38px;margin-top:4px;
+  background:var(--sf2);color:var(--tx);
+  border:1px solid var(--bd2);border-radius:7px;
+  padding:7px 10px;font-size:13px;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 2px var(--ac-bg)}
+textarea{resize:vertical;line-height:1.45}
+input[type="checkbox"]{width:16px;height:16px;min-height:0;margin:0;accent-color:var(--ac)}
+.chk-row{
+  display:flex;align-items:flex-start;gap:8px;
+  padding:6px 0;font-size:12.5px;color:var(--tx2);cursor:pointer;
+}
+
+/* Badges & Colors */
+.ok{color:var(--up)}.wn{color:var(--wn)}.rd,.er{color:var(--dn)}.mu{color:var(--mu)}.ac{color:var(--ac)}
+.A{color:var(--as)}.L{color:var(--lo)}.R{color:var(--ri)}.FM{color:var(--fm)}
+.tg{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 7px;border-radius:5px;font-size:11px;font-weight:600;
+  border:1px solid var(--bd2);background:var(--sf2);white-space:nowrap;
+}
+.tg.ok{color:var(--up);border-color:rgba(16,185,129,.4);background:var(--up-bg)}
+.tg.wn{color:var(--wn);border-color:rgba(245,158,11,.4);background:var(--wn-bg)}
+.tg.rd{color:var(--dn);border-color:rgba(244,63,94,.4);background:var(--dn-bg)}
+.tg.ac{color:var(--ac);border-color:rgba(6,182,212,.4);background:var(--ac-bg)}
+.tg.lo{color:var(--lo);border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.12)}
+
+/* Banners */
+.bn{
+  border:1px solid var(--wn);border-left-width:4px;
+  border-radius:8px;padding:8px 12px;margin-bottom:8px;
+  background:var(--sf);font-size:12.5px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+.bn.e{border-color:var(--dn);background:var(--dn-bg)}
+.bn.ok{border-color:var(--up);background:var(--up-bg)}
+
+/* Tables */
+.ow{overflow-x:auto;border:1px solid var(--bd);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+th{background:var(--sf2);color:var(--mu);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.03em}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:none}
+tbody tr.clk{cursor:pointer}
+tbody tr.clk:hover{background:var(--sf3)}
+
+/* Radar Matrix Cards */
+.rcard{
+  background:var(--sf);border:1px solid var(--bd);border-radius:10px;
+  padding:12px;cursor:pointer;transition:border-color .15s,transform .1s;
+}
+.rcard:hover{border-color:var(--ac)}
+.rcard.vol{border-color:rgba(244,63,94,.45);background:linear-gradient(180deg,var(--dn-bg) 0%,var(--sf) 45%)}
+.rcard.siap{border-color:rgba(16,185,129,.45)}
+.rtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+.rtick{font-size:16px;font-weight:700;letter-spacing:.01em}
+.rscore{
+  text-align:right;font-weight:700;font-size:16px;line-height:1.1;
+}
+.rbar{height:4px;background:var(--sf3);border-radius:2px;overflow:hidden;margin:6px 0 8px}
+.rbar i{display:block;height:100%;border-radius:2px}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--sf2);padding:7px 8px;border-radius:7px;border:1px solid var(--bd);font-size:11.5px}
+.rgrid div small{display:block;color:var(--mu);font-size:10px}
+.rgrid div b{font-size:12px}
+
+/* Bottom Navigation */
+nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  background:var(--sf);border-top:1px solid var(--bd);
+  display:flex;justify-content:space-around;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+nav button{
+  flex:1;min-width:0;max-width:140px;min-height:54px;
+  border:0;border-radius:0;background:transparent;color:var(--mu);
+  flex-direction:column;gap:3px;font-size:10.5px;padding:4px 2px;
+}
+nav button[aria-current="page"]{color:var(--ac);box-shadow:inset 0 2px 0 var(--ac)}
+
+/* Drawer / Modal */
+#drw,#md{
+  display:none;position:fixed;inset:0;z-index:40;
+  background:rgba(3,6,12,.75);backdrop-filter:blur(3px);
+  align-items:flex-end;justify-content:center;
+}
+@media(min-width:680px){#drw,#md{align-items:center;padding:16px}}
+#drw.on,#md.on{display:flex}
+.panel{
+  background:var(--sf);border:1px solid var(--bd2);
+  border-radius:14px 14px 0 0;
+  width:100%;max-width:620px;max-height:92vh;overflow-y:auto;
+  padding:16px;box-shadow:var(--sh);
+}
+@media(min-width:680px){.panel{border-radius:12px}}
+.mb{max-width:430px}
+
+/* Toast */
+#ts{
+  position:fixed;left:50%;bottom:calc(68px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);background:var(--tx);color:var(--bg);
+  padding:8px 14px;border-radius:8px;font-size:12.5px;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;box-shadow:var(--sh);
+}
+#ts.on{opacity:1}
+
+details{border:1px solid var(--bd);border-radius:8px;padding:8px 10px;background:var(--sf2);margin-top:8px}
+details summary{cursor:pointer;font-weight:600;font-size:12.5px;color:var(--ac);user-select:none}
+.ft{text-align:center;color:var(--mu);font-size:11.5px;padding:14px 8px}
+svg{max-width:100%;height:auto;display:block}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="brand-dot" aria-hidden="true"></span>
+    <div>
+      <h1>Web Bandar Jebs</h1>
+      <small>Quantitative Institutional Terminal</small>
+    </div>
+  </div>
+  <div class="h-meta">
+    <span class="pill mono" id="ck">--:--:-- WIB</span>
+    <span id="lp"></span>
+    <span class="pill" id="sv" aria-live="polite">✓ Siap</span>
+    <button type="button" class="cp" data-a="th" title="Ganti Tema">Tema</button>
+    <button type="button" class="cp" data-a="dljson" title="Unduh Backup File JSON">Unduh JSON</button>
+    <button type="button" class="cp" data-a="undo" title="Urungkan Perubahan">Undo</button>
+  </div>
+</header>
+
+<main id="m">
+  <div id="bn" aria-live="polite"></div>
+  <div id="v"></div>
+  <p class="ft">Web Bandar Jebs — Terminal analitik kuantitatif &amp; manajemen risiko pribadi, bukan ajakan membeli/menjual efek. Selalu verifikasi fraksi &amp; jadwal resmi BEI/IDX.</p>
+</main>
+
+<nav id="nv" aria-label="Navigasi Utama"></nav>
+<div id="drw" role="dialog" aria-modal="true" aria-label="Detail Saham"></div>
+<div id="md" role="dialog" aria-modal="true" aria-label="Dialog Konfirmasi"></div>
+<div id="ts" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+/* ============================================================================
+   1. KONSTANTA BEI/IDX, 23 BROKER & TEMPLATE PROMPT
+   ============================================================================ */
+const HL_DEFAULT = "2026-01-01,2026-01-16,2026-02-16,2026-02-17,2026-03-18,2026-03-19,2026-03-20,2026-03-23,2026-03-24,2026-04-03,2026-05-01,2026-05-14,2026-05-15,2026-05-27,2026-05-28,2026-06-01,2026-06-16,2026-08-17,2026-08-25,2026-12-24,2026-12-25,2026-12-31,2027-01-01,2027-03-09,2027-03-10,2027-03-11,2027-03-26,2027-05-06,2027-05-17,2027-05-20,2027-06-01,2027-06-06,2027-08-17,2027-12-24,2027-12-25,2027-12-31";
+
+// Tepat 23 Broker sesuai spesifikasi final:
+// Asing (8): AK, BK, BQ, KZ, RX, ZP, YU, XA
+// Lokal (9): CC, SQ, MG, CP, OD, NI, LG, AZ, HP
+// Ritel (6): XL, XC, PD, EP, YP, KK
+const BR_DEFAULT = {
+  A: ['AK','BK','BQ','KZ','RX','ZP','YU','XA'],
+  L: ['CC','SQ','MG','CP','OD','NI','LG','AZ','HP'],
+  R: ['XL','XC','PD','EP','YP','KK']
+};
+const FAST_MONEY_SET = new Set(['MG','SQ','CP']);
+
+const PRM = [
+  ["Broker Activity Stockbit jadi teks (Wajib Rekap)", "Ubah SEMUA screenshot Broker Activity Stockbit di atas jadi teks. Aturan: tulis persis angka yang terlihat (titik dan koma seperti di layar); jangan menebak; jika tidak terbaca tulis TIDAK TERBACA; ambil hanya 20 baris teratas sisi beli (kolom BY) dan sisi jual (kolom SL); abaikan kolom nilai (B.val dan S.val). Format, satu saham per baris, satu blok per broker per periode:\nBroker [kode] [1 hari atau 1 minggu] [dd-mm-yyyy]\nBeli\nKODE | Lot: [angka] | Avg: [angka]\nJual\nKODE | Lot: [angka] | Avg: [angka]\nJika kode broker, periode, atau tanggal tidak terlihat di foto, tulis TIDAK TERLIHAT. Di akhir sebutkan foto atau angka yang kurang."],
+  ["Harga terakhir watchlist Stockbit jadi teks (Wajib Radar)", "Ubah screenshot Stockbit (watchlist atau daftar saham) di atas jadi teks, satu baris per saham, format: KODE harga %perubahan. Contoh: BRPT 780 +1,3%. Tulis persis angka yang terlihat; jangan menebak; jika tidak terbaca tulis TIDAK TERBACA; abaikan kolom lain. Di akhir tulis jam di bar status foto dan saham yang tidak terbaca."],
+  ["Analisis swingtrade & BSJP dari screenshot", "PERAN: Kamu analis swing trading & BSJP saham Indonesia (BEI/IDX) sekaligus risk manager yang disiplin dan jujur. TUJUAN: Analisis SATU saham HANYA dari screenshot Stockbit yang saya kirim. INPUT SAYA: SAHAM: [KODE], MODAL: [opsional], RISIKO PER TRADE: [1%], CATATAN: [opsional]. LANGKAH ANALISIS: 1. Kondisi IHSG. 2. Tren D1 & W1 (MA20/50/200). 3. Level kunci Support & Resistance. 4. Volume & likuiditas. 5. Momentum RSI & MACD. 6. Flow: Broker summary 1D/5D/1M, avg price broker utama vs harga sekarang, dominasi institusi vs fast-money (MG/SQ/CP). 7. Red flag (UMA, notasi khusus, papan pemantauan khusus). 8. Skenario Bullish, Dasar, Bearish. OUTPUT: Keputusan (LAYAK ENTRY / TUNGGU / HINDARI), Rencana Trade (Zona Entry, TP1, TP2, CL berbasis struktur support sesuai fraksi BEI, R:R min 1:2), dan rumus lot = (modal × risiko%) ÷ ((entry − CL) × 100). Akhiri dengan disclaimer edukasi."],
+  ["Radar harian backdoor listing & akuisisi", "PERAN: Analis riset korporasi pasar modal Indonesia (BEI/IDX) anti-halusinasi. TUGAS: Cari daftar emiten BEI yang sedang/akan diakuisisi, berganti pengendali, tender offer, atau berpotensi backdoor listing dalam [7 / 30 hari terakhir]. SUMBER PRIORITAS: Keterbukaan informasi idx.co.id, OJK, Kontan, Bisnis.com, CNBC Indonesia, Emitennews. WAJIB ADA PER SAHAM: 1. Kode & Nama Emiten 2. Pengakuisisi baru 3. Porsi kepemilikan sebelum -> sesudah 4. Harga & nilai transaksi 5. Indikasi backdoor listing 6. Status (RUMOR / DIUMUMKAN / DEFINITIF / SELESAI) 7. Jadwal RUPS/Tender Offer 8. Risiko dilusi/UMA/suspensi 9. Sumber & tanggal. Pisahkan FAKTA vs SPEKULASI."],
+  ["Panduan indikator saham & alur institusi", "PERAN: Edukator pasar modal BEI/IDX. Jelaskan secara ringkas dan praktis: 1. Mengapa price action + volume + broker flow lebih penting daripada indikator tunggal. 2. Cara baca singkat di Stockbit: Volume, Support/Resistance, MA20/50/200, RSI 14, MACD, VWAP, Broker Summary, Order Book. 3. Alur 8 langkah: saring likuiditas -> cek tren -> tentukan support/resistance -> konfirmasi volume -> cek momentum -> cek broker flow murni vs scalper -> hitung lot & SL sebelum entry -> catat jurnal."]
+];
+
+const SOPI = [
+  "Stop loss (persen atau support) wajib dihitung SEBELUM beli dan langsung dipasang.",
+  "Risk:Reward bersih minimal 1:2 — jangan ambil untung terlalu cepat karena panik.",
+  "Hindari saham Radar Volatilitas (dominasi MG/SQ/CP > 45%) kecuali scalping ketat.",
+  "Blokir waran (-W), rights (-R), dan saham papan pemantauan khusus (PPK/UMA).",
+  "Sinyal BSJP wajib dievaluasi pagi hari berikutnya (09:00–09:30 WIB).",
+  "Dana trading terpisah 100% dari kebutuhan pokok; dilarang averaging down saat rugi."
+];
+
+const SAR = {
+  Scalping: "Scalping: masuk di Golden Hour (09:00–09:30), jual cepat di TP1, jangan bawa menginap, CL disiplin.",
+  Daytrade: "Daytrade: entry setelah konfirmasi 09:30–11:30 atau pullback sesi II, tutup posisi sebelum 15:49 WIB.",
+  Swing: "Swing: entry bertahap di zona AVG Bandar setelah konfirmasi closing, geser trailing stop setelah TP1."
+};
+
+const SES_N = [
+  [525,540,'Pra-Pembukaan (pantau antrean & gap)'],
+  [540,570,'Golden Hour: Evaluasi BSJP & Open Breakout'],
+  [570,690,'Sesi I Utama: Daytrade & Konfirmasi Tren'],
+  [690,720,'Akhir Sesi I (waspada profit taking)'],
+  [720,810,'Istirahat Sesi I'],
+  [810,885,'Sesi II Awal: Continuation & Pullback Entry'],
+  [885,950,'Sesi II Akhir: Zona Utama Entry Swing & BSJP'],
+  [950,975,'Pra-Penutupan & Lelang Penutupan']
+];
+const SES_J = [
+  [525,540,'Pra-Pembukaan'],
+  [540,570,'Golden Hour: Evaluasi BSJP & Open Breakout'],
+  [570,690,'Sesi I Jumat'],
+  [690,840,'Istirahat Sesi I Jumat (Sholat Jumat)'],
+  [840,950,'Sesi II Jumat: Entry Swing/BSJP & Evaluasi Pekan (waspada weekend risk)'],
+  [950,975,'Pra-Penutupan & Lelang Penutupan']
+];
+
+const SEK_RAW = "Energi & Tambang:BUMI,ADRO,PTBA,ITMG,INDY,HRUM,DOID,BSSR,ENRG,MEDC,ELSA,AKRA,PGAS,RAJA,BIPI,APEX,BYAN,PTRO,BRPT,PGEO,CUAN,INET,FUTR;Nikel & Mineral Logam:NCKL,INCO,ANTM,MBMA,MDKA,TINS,BRMS,PSAB,DKFT,HRTA,ARCI,AMMN;Properti & Real Estat:BSDE,CTRA,PWON,SMRA,APLN,DILD,KIJA,LPKR,ASRI,BKSL,DUTI,MTLA,JRPT,PPRO,CITY,BAPA,POLI,PANI,BUVA,LAND;Infrastruktur & Telko:TLKM,EXCL,ISAT,FREN,MTEL,TOWR,TBIG,JSMR,CMNP,META,WIKA,PTPP,ADHI,WSKT,TOTL,NRCA,BOAT;Teknologi:GOTO,BUKA,EMTK,DCII,MLPT,BELI,WIFI,MTDL,CASH,KIOS,DMMX,LUCK;Kesehatan:KLBF,SIDO,MIKA,HEAL,SILO,PRDA,PEHA,KAEF,INAF,IRRA,DVLA,SRAJ,BMHS,PRAY;Konsumer:ICBP,INDF,UNVR,MYOR,CMRY,ULTJ,GGRM,HMSP,AMRT,MAPI,ACES,ERAA,MIDI,CPIN,JPFA,MAIN,CAMP,CLEO,SMAR,AALI,LSIP,ASPR,BRRC,ZATA;Keuangan:BBCA,BBRI,BMRI,BBNI,BRIS,BTPS,BNGA,PNBN,BDMN,BBTN,ARTO,BBYB,AGRO,BNLI,MEGA,BFIN,ADMF,TRIM,BJBR,PEGE;Industri & Media:ASII,UNTR,SMGR,INTP,CMNT,WTON,SMBR,KRAS,GJTL,AUTO,IMAS,TOTO,ARNA,MARK,SPMA,TPIA,INKP,TKIM,MDIA,PADA";
+const SMP = {};
+SEK_RAW.split(';').forEach(g => { const [n, c] = g.split(':'); c.split(',').forEach(k => SMP[k] = n); });
+
+const KL = [
+  'Harga bertahan di atas Open hari ini (atau Low tidak jebol 15 menit terakhir)',
+  'Broker institusi utama pada Broker Summary HARI INI tidak berbalik net jual',
+  'Antrean Bid lebih tebal / terjaga dibanding Offer di level support terdekat',
+  'Running Trade didominasi transaksi HAKA (beli) dan likuiditas aktif'
+];
+
+/* ============================================================================
+   2. STATE DEFAULT, MIGRASI & DUAL-STORAGE ANTI-HILANG (IDB + LOCALSTORAGE)
+   ============================================================================ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+const DEF = () => ({
+  v: 6,
+  _ts: Date.now(),
+  rows: [],
+  libur: HL_DEFAULT.split(','),
+  sop: {},
+  port: [],
+  ihsg: '',
+  ihd: '',
+  ohl: {},
+  cf: {},
+  sek: {},
+  now: {},
+  pc: {},
+  pcd: {},
+  nt: {},
+  hist: {},
+  ppk: {},
+  ref: {},
+  bk: 0,
+  cfg: {
+    fb: 0.0015,
+    fj: 0.0025,
+    lot: 100,
+    pn: 0.30,
+    pd: 0.15,
+    modal: 5000000,
+    rsk: 1.0,
+    gaya: 'Swing',
+    tp: {
+      Scalping: [1.5, 2.5, 4.0, 1.0],
+      Daytrade: [2.0, 4.0, 6.0, 1.5],
+      Swing: [4.0, 8.0, 12.0, 3.0]
+    },
+    rr: { Scalping: 1.5, Daytrade: 2.0, Swing: 2.0 },
+    br: {
+      A: [...BR_DEFAULT.A],
+      L: [...BR_DEFAULT.L],
+      R: [...BR_DEFAULT.R]
+    },
+    amb: 500000000, // Minimal Net Buy Institusi Murni Rp 500 Juta (configurable)
+    pmin: 50,
+    pmax: 900,
+    hmin: 1,
+    rit: 0, // Tidak memblokir jika ritel 0, tapi menghitung skor R dari net sell ritel
+    zona: [0.97, 0.98, 1.02, 1.04], // Selaras dengan edge -2% s.d +2%, batas +4%
+    tick: [[200, 1], [500, 2], [2000, 5], [5000, 10], [1e12, 25]],
+    arT: [
+      { u: '2026-12-31', g: [[10, 0, 0], [14, 35, 0], [200, 35, 7], [5000, 25, 7], [1e12, 20, 7]] },
+      { u: '9999-12-31', g: [[10, 0, 0], [200, 35, 35], [5000, 25, 25], [1e12, 20, 20]] }
+    ],
+    gate: { fall: -4, drop: -2, flat: 0.3, fly: 5, stale: 20, open: 15, conf: 3 },
+    ppkLim: 10,
+    ra: 5,
+    sizeMode: 'risk',
+    fixed: 5000000,
+    modalOk: 0,
+    wk: 7,
+    theme: 'dark',
+    priv: 0
+  }
+});
+
+function mig(o, forceNewBrokers = false) {
+  const d = DEF();
+  if (!o || typeof o !== 'object') return d;
+  for (const k in d) {
+    if (o[k] == null) continue;
+    if (k === 'cfg') {
+      d.cfg = {
+        ...d.cfg,
+        ...o.cfg,
+        br: forceNewBrokers ? { A: [...BR_DEFAULT.A], L: [...BR_DEFAULT.L], R: [...BR_DEFAULT.R] } : { ...d.cfg.br, ...(o.cfg.br || {}) },
+        gate: { ...d.cfg.gate, ...(o.cfg.gate || {}) },
+        tp: { ...d.cfg.tp, ...(o.cfg.tp || {}) },
+        rr: { ...d.cfg.rr, ...(o.cfg.rr || {}) },
+        arT: Array.isArray(o.cfg.arT) ? o.cfg.arT : d.cfg.arT
+      };
+    } else {
+      d[k] = o[k];
+    }
+  }
+  ['ohl', 'cf', 'sek', 'now', 'pc', 'pcd', 'nt', 'hist', 'ppk', 'ref', 'sop'].forEach(k => {
+    if (!d[k] || typeof d[k] !== 'object') d[k] = {};
+  });
+  const PN = { '1 hari': '1D', '1 minggu': '1W', '2 minggu': '2W', '1 bulan': '1M' };
+  d.rows = (Array.isArray(d.rows) ? d.rows : [])
+    .filter(r => r && r.b && r.d && r.s && isFinite(r.n) && isFinite(r.px))
+    .map(r => ({ ...r, b: String(r.b).toUpperCase(), s: String(r.s).toUpperCase(), p: PN[String(r.p).toLowerCase()] || r.p }));
+  d.port = (Array.isArray(d.port) ? d.port : [])
+    .filter(x => x && typeof x === 'object')
+    .map(x => {
+      if (x.k === undefined) return { ...x, id: String(x.id || uid()) };
+      const a = x.s === 'Aktif';
+      return { id: String(x.id || uid()), s: x.k, e: +x.b, lot: +x.l, tp: [], cl: 0, gaya: x.g === 'Swing Trade' ? 'Swing' : x.g, d: x.d, st: x.s, x: a ? undefined : +x.n, dx: x.xd || undefined };
+    });
+  for (const s in d.hist) {
+    const h = d.hist[s];
+    if (Array.isArray(h)) {
+      const m = {};
+      h.forEach(q => { if (q && q.d) m[q.d] = q.p; });
+      d.hist[s] = m;
+    }
+  }
+  if (o.cfg) {
+    if (o.cfg.mn) d.cfg.pmin = o.cfg.mn;
+    if (o.cfg.mx) d.cfg.pmax = o.cfg.mx;
+    // Jika migrasi dari web lama yang ambang default-nya 2 Miliar, sesuaikan ke 500 Juta jika belum diubah khusus
+    if (o.v && o.v < 6 && d.cfg.amb === 2000000000) d.cfg.amb = 500000000;
+  }
+  d.libur = Array.isArray(d.libur) && d.libur.length ? d.libur : HL_DEFAULT.split(',');
+  d.v = 6;
+  d._ts = o._ts || Date.now();
+  return d;
+}
+
+/* IndexedDB Wrapper untuk Ketahanan Data Permanen */
+const IDB_NAME = 'BandarJebsDB';
+const IDB_STORE = 'state';
+let idbHandle = null;
+
+function openIDB() {
+  return new Promise(resolve => {
+    if (typeof indexedDB === 'undefined') return resolve(null);
+    if (idbHandle) return resolve(idbHandle);
+    try {
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = e => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = e => { idbHandle = e.target.result; resolve(idbHandle); };
+      req.onerror = () => resolve(null);
+    } catch (e) { resolve(null); }
+  });
+}
+
+async function idbGet(key) {
+  const db = await openIDB();
+  if (!db) return null;
+  return new Promise(resolve => {
+    try {
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const req = tx.objectStore(IDB_STORE).get(key);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => resolve(null);
+    } catch (e) { resolve(null); }
+  });
+}
+
+async function idbPut(key, val) {
+  const db = await openIDB();
+  if (!db) return false;
+  return new Promise(resolve => {
+    try {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).put(val, key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    } catch (e) { resolve(false); }
+  });
+}
+
+let D = DEF();
+let DV = 0, RCm = null, ACN = 0, NOWO = null, TESTING = false;
+let T = 'sum', st = 'siap', lastS = '', er_ = '', BMc = null, RC = null, mcb = null;
+let FQ = '', FC = 'all', DRW_S = null;
+const DCc = new Map();
+
+// State sementara form
+const KV = { k: '', e: '', slMode: 'pct', slVal: '', l: '' };
+const RK = { txt: '', b: '', d: '', p: '1D', res: null };
+
+const hasData = () => D.rows.length > 0 || D.port.length > 0 || Object.keys(D.now).length > 0;
+const modalWarn = () => D.cfg.modal >= 1e8 && !D.cfg.modalOk;
+
+function loadSyncInitial() {
+  let best = null;
+  // Cek penyimpanan v6 baru maupun penyimpanan brTerm1 lama di browser yang sama
+  for (const k of ['bandarJebs_v1', 'bandarJebs_mirror', 'brTerm1', 'brTerm1_mirror']) {
+    try {
+      const raw = localStorage.getItem(k);
+      if (!raw) continue;
+      const j = JSON.parse(raw);
+      if (j && Array.isArray(j.rows)) {
+        const isLegacy = k.startsWith('brTerm1');
+        const m = mig(j, isLegacy); // Jika migrasi otomatis dari v4, langsung terapkan 23 broker baru
+        if (!best || (m.rows.length > best.rows.length) || ((m._ts || 0) > (best._ts || 0))) {
+          best = m;
+        }
+      }
+    } catch (e) {}
+  }
+  return best || DEF();
+}
+
+D = loadSyncInitial();
+
+function ss() {
+  const e = $('#sv');
+  if (!e) return;
+  if (st === 'gagal') {
+    e.className = 'pill rd';
+    e.textContent = '✗ Gagal Simpan';
+  } else if (st === 'menyimpan') {
+    e.className = 'pill wn';
+    e.textContent = '● Menyimpan...';
+  } else {
+    e.className = 'pill ok';
+    e.textContent = '✓ Tersimpan';
+  }
+}
+
+/* Instant Flush Storage: Tanpa jeda setTimeout + Trigger saat HP dikunci / pindah app */
+function flushNow() {
+  if (TESTING) return;
+  D._ts = Date.now();
+  try {
+    const s = JSON.stringify(D);
+    if (s !== lastS) {
+      localStorage.setItem('bandarJebs_v1', s);
+      localStorage.setItem('bandarJebs_mirror', s);
+      lastS = s;
+    }
+    idbPut('main', D);
+    st = 'tersimpan';
+    er_ = '';
+  } catch (e) {
+    er_ = e && e.name === 'QuotaExceededError'
+      ? 'Memori penuh! Segera klik Unduh JSON dan hapus data tanggal lama.'
+      : 'Penyimpanan browser diblokir (pastikan bukan mode Incognito).';
+    st = 'gagal';
+  }
+  ss();
+}
+
+function sv() {
+  DV++;
+  if (TESTING) return;
+  st = 'menyimpan';
+  ss();
+  flushNow();
+}
+
+function snap(label) {
+  if (TESTING) return;
+  try {
+    const a = JSON.parse(localStorage.getItem('bandarJebs_snap') || '[]');
+    a.unshift({ t: Date.now(), l: label, d: JSON.stringify(D) });
+    localStorage.setItem('bandarJebs_snap', JSON.stringify(a.slice(0, 6)));
+  } catch (e) {}
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') flushNow();
+});
+window.addEventListener('pagehide', flushNow);
+window.addEventListener('beforeunload', flushNow);
+
+/* ============================================================================
+   3. WAKTU WIB, KALENDER BURSA, FORMAT ANGKA & ATURAN BEI
+   ============================================================================ */
+const jk = () => new Date(Date.now() + new Date().getTimezoneOffset() * 6e4 + 7 * 36e5);
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const wib = t => iso(new Date(t + new Date().getTimezoneOffset() * 6e4 + 7 * 36e5));
+const nowx = () => NOWO || { w: jk(), ms: Date.now() };
+const isOff = d => d.getDay() % 6 === 0 || D.libur.includes(iso(d));
+const ihm = () => D.ihd === iso(nowx().w) ? D.ihsg : '';
+const dfn = () => ihm() === 'merah' || ihm() === 'ma50';
+
+function lbd(d0) {
+  const d = new Date((d0 || nowx().w).getTime());
+  for (let i = 0; i < 15; i++) {
+    if (!isOff(d)) return iso(d);
+    d.setDate(d.getDate() - 1);
+  }
+  return iso(nowx().w);
+}
+
+const tdAge = d => {
+  const t = new Date(d + 'T00:00:00'), e = nowx().w;
+  let n = 0;
+  for (let i = 0; i < 60 && iso(t) < iso(e); i++) {
+    t.setDate(t.getDate() + 1);
+    if (!isOff(t)) n++;
+  }
+  return n;
+};
+
+const nextBD = d => {
+  const t = new Date(d + 'T00:00:00');
+  for (let i = 0; i < 20; i++) {
+    t.setDate(t.getDate() + 1);
+    if (!isOff(t)) break;
+  }
+  return iso(t);
+};
+
+const nf = (n, d = 0) => Number(n).toLocaleString('id-ID', { maximumFractionDigits: d, minimumFractionDigits: d });
+const rp = n => D.cfg.priv ? 'Rp•••' : (n < 0 ? '-' : '') + 'Rp' + nf(Math.abs(Math.round(n)));
+const rpShort = n => {
+  if (D.cfg.priv) return 'Rp•••';
+  const s = n < 0 ? '-' : '', a = Math.abs(n);
+  if (a >= 1e9) return s + 'Rp' + nf(a / 1e9, 2) + ' M';
+  if (a >= 1e6) return s + 'Rp' + nf(a / 1e6, 1) + ' Jt';
+  return rp(n);
+};
+const fd = s => s ? new Date(s + 'T00:00:00Z').toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '-';
+const pct = (n, d = 2) => (n > 0 ? '+' : '') + nf(n, d) + '%';
+const clamp = (x, a, b) => Math.min(Math.max(x, a), b);
+const sec = s => D.sek[s] || SMP[s] || 'Lainnya';
+
+/* Fraksi Harga & ARA/ARB BEI */
+const tk = p => { for (const [m, t] of D.cfg.tick) if (p < m) return t; return 25; };
+const fl = p => { const t = tk(p); return Math.floor(p / t + 1e-9) * t; };
+const ce = p => { const t = tk(p); return Math.ceil(p / t - 1e-9) * t; };
+const rt = p => { const t = tk(p); return Math.floor(p / t + 0.5 + 1e-9) * t; };
+const sd = p => { const q = fl(p); if (q < p) return q; const r = p - tk(p - 1e-6); return r < D.cfg.hmin ? p : r; };
+const su = p => { const q = ce(p); return q > p ? q : p + tk(p); };
+
+const arp = dt => { const T = D.cfg.arT, d = dt || iso(nowx().w); return T.find(x => d <= x.u) || T[T.length - 1]; };
+const lim = (pc, dt, ppk) => {
+  if (ppk) return { ara: fl(pc * (1 + D.cfg.ppkLim / 100)), arb: Math.max(1, ce(pc * (1 - D.cfg.ppkLim / 100))) };
+  const G = arp(dt).g, g = G.find(x => pc <= x[0]) || G[G.length - 1];
+  return {
+    ara: g[1] ? fl(pc * (1 + g[1] / 100)) : pc + 1,
+    arb: g[2] ? Math.max(1, ce(pc * (1 - g[2] / 100))) : Math.max(1, pc - 1)
+  };
+};
+
+/* ============================================================================
+   4. KALKULATOR POSISI HYBRID (SL PERSEN ATAU SL SUPPORT MANUAL)
+   ============================================================================ */
+const pnl = (E, P, lot) => { const c = D.cfg; return P * lot * c.lot * (1 - c.fj) - E * lot * c.lot * (1 + c.fb); };
+
+function calc(o) {
+  const c = D.cfg, L = c.lot, er = [];
+  if (!(o.modal > 0)) er.push('Modal harus lebih dari 0');
+  if (!(o.e > 0)) er.push('Harga beli harus lebih dari 0');
+  if (!(o.rsk > 0)) er.push('Risiko per trade (%) harus lebih dari 0');
+  if (o.lot !== '' && o.lot != null && !/^[1-9]\d*$/.test(String(o.lot).trim())) er.push('Lot manual harus bilangan bulat ≥ 1');
+  if (/-[WR]$/i.test(o.kode || '')) er.push('Kode waran/rights (-W/-R) diblokir');
+
+  const E = o.e > 0 ? rt(o.e) : 0;
+  let CL = 0;
+
+  if (o.slMode === 'price') {
+    if (!(o.slPrice > 0)) er.push('Harga Cut Loss / Support harus diisi > 0');
+    else if (E > 0 && o.slPrice >= E) er.push('Harga Support/CL (' + nf(o.slPrice) + ') harus lebih rendah dari Entry (' + nf(E) + ')');
+    else if (E > 0) CL = Math.min(fl(o.slPrice), sd(E));
+  } else {
+    if (!(o.cl > 0 && o.cl < 100)) er.push('Cut Loss (%) harus antara 0 dan 100%');
+    else if (E > 0) CL = Math.min(fl(E * (1 - o.cl / 100)), sd(E));
+  }
+
+  if (er.length) return { er };
+
+  const tp = o.tp.map(x => Math.max(rt(E * (1 + x / 100)), su(E)));
+  const porsi = o.porsi || c.pn;
+  const rl = (E - CL) * L + E * L * c.fb + CL * L * c.fj; // Risiko bersih per 1 lot (termasuk fee)
+  const riskBudget = o.modal * o.rsk / 100;
+  const lotR = Math.floor(riskBudget / rl + 1e-9);
+  const lotP = Math.floor((o.modal * porsi) / (E * L * (1 + c.fb)) + 1e-9);
+  const ideal = c.sizeMode === 'fixed'
+    ? Math.max(0, Math.floor(c.fixed / (E * L * (1 + c.fb)) + 1e-9))
+    : Math.max(0, Math.min(lotR, lotP));
+
+  const man = o.lot !== '' && o.lot != null;
+  const lot = man ? +o.lot : ideal;
+  const w = [];
+  const minModalFor1Lot = Math.ceil((rl / (o.rsk / 100)) / 1000) * 1000;
+
+  if (!man && ideal < 1) {
+    w.push('Hasil = 0 LOT! Jarak SL (' + nf(E - CL) + ' poin/lbr) terlalu lebar untuk risiko ' + nf(o.rsk, 1) + '% dari modal ' + rp(o.modal) + '. Butuh modal min. ' + rp(minModalFor1Lot) + ' atau perketat SL.');
+  }
+  if (man && lot > lotP) {
+    w.push('Lot manual melebihi batas maksimal porsi ' + nf(porsi * 100) + '% modal (' + lotP + ' lot).');
+  }
+
+  const mod = E * lot * L * (1 + c.fb);
+  const pT = tp.map(x => pnl(E, x, lot));
+  const pCL = pnl(E, CL, lot);
+  const rr = pCL < 0 ? pT.map(x => x / -pCL) : pT.map(() => null);
+  const bep = ce(E * (1 + c.fb) / (1 - c.fj));
+
+  return {
+    E, CL, clp: (CL / E - 1) * 100, tp, rl, riskBudget, minModalFor1Lot,
+    lotR, lotP, ideal, lot, mod, modI: E * ideal * L * (1 + c.fb),
+    pT, pCL, rr, bep, w
+  };
+}
+
+function stats(a) {
+  const w = a.filter(x => x > 0), l = a.filter(x => x < 0);
+  const gw = w.reduce((s, x) => s + x, 0), gl = -l.reduce((s, x) => s + x, 0);
+  return {
+    n: a.length,
+    wr: a.length ? (w.length / a.length) * 100 : null,
+    pf: !a.length ? '-' : gl === 0 ? (gw > 0 ? '∞' : '-') : gw / gl,
+    ex: a.length ? a.reduce((s, x) => s + x, 0) / a.length : null,
+    aw: w.length ? gw / w.length : 0,
+    al: l.length ? gl / l.length : 0
+  };
+}
+const closed = () => D.port.filter(x => x.st !== 'Aktif' && x.x > 0);
+
+/* ============================================================================
+   5. PARSER TEKS BROKER ACTIVITY & WATCHLIST HARGA
+   ============================================================================ */
+const MON = { jan:1,feb:2,mar:3,apr:4,mei:5,may:5,jun:6,jul:7,agu:8,ags:8,aug:8,sep:9,okt:10,oct:10,nov:11,des:12,dec:12,januari:1,februari:2,maret:3,juni:6,juli:7,agustus:8,september:9,oktober:10,november:11,desember:12,january:1,february:2,march:3,june:6,july:7,august:8,october:10,december:12 };
+const FB = new Set('LOTS HARI JUAL SELL NAMA KODE RATA DAYS WEEK DATE NETT BROKER'.split(' '));
+const LB = /^(LOT|LOTS|VOL|VOLUME|JUMLAH|AVG|HARGA|PRICE|RATA|RATA-RATA|@)$/;
+const NUM = /^\(?[-+]?\d[\d.,]*(K|RB|JT|M|B)?\)?$/;
+const SK = /^[A-Z]{4}(-[WR])?$/;
+
+const bm = () => BMc || (BMc = (() => {
+  const m = {};
+  for (const k of ['A', 'L', 'R']) for (const b of D.cfg.br[k]) m[b] = k;
+  return m;
+})());
+const bc = b => bm()[b] || null;
+const isPureInst = b => bc(b) === 'A' || (bc(b) === 'L' && !FAST_MONEY_SET.has(b));
+const isFastMoney = b => FAST_MONEY_SET.has(b);
+
+function normNum(x) {
+  let s = String(x).trim().replace(/[−–—]/g, '-').replace(/\s/g, '').replace(/^rp\.?/i, ''), neg = false, m = 1;
+  if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
+  if (s[0] === '-') { neg = true; s = s.slice(1); } else if (s[0] === '+') s = s.slice(1);
+  const sf = s.match(/(rb|jt|k|m|b)$/i);
+  if (sf) {
+    const q = sf[1].toLowerCase();
+    m = q === 'b' ? 1e9 : (q === 'm' || q === 'jt') ? 1e6 : 1e3;
+    s = s.slice(0, -sf[1].length);
+  }
+  if (!/^\d[\d.,]*$/.test(s)) return NaN;
+  const hd = s.includes('.'), hc = s.includes(',');
+  if (hd && hc) {
+    const dc = s.lastIndexOf('.') > s.lastIndexOf(',') ? '.' : ',';
+    const th = dc === '.' ? ',' : '.';
+    s = s.split(th).join('').replace(dc, '.');
+  } else if (hd || hc) {
+    const pr = s.split(hd ? '.' : ',');
+    s = pr.length > 2 || (!sf && pr[1].length === 3) ? pr.join('') : pr.join('.');
+  }
+  const v = parseFloat(s);
+  return isFinite(v) ? (neg ? -1 : 1) * Math.round(v * m * 1e6) / 1e6 : NaN;
+}
+
+function dt(s) {
+  let m, y, mo, d;
+  if ((m = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/))) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+  else if ((m = s.match(/(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4}|\d{2})(?!\d)/))) { d = +m[1]; mo = +m[2]; y = +m[3]; if (y < 100) y += 2000; }
+  else if ((m = s.match(/(\d{1,2})\s+([A-Za-z]{3,9})\.?\s+(\d{4})/))) { d = +m[1]; mo = MON[m[2].toLowerCase()]; y = +m[3]; }
+  else return null;
+  const t = new Date(Date.UTC(y, (mo || 0) - 1, d));
+  if (!mo || mo > 12 || t.getUTCMonth() !== mo - 1 || t.getUTCDate() !== d) return null;
+  return [t.toISOString().slice(0, 10), m[0]];
+}
+
+function prs(txt, df) {
+  const M = bm(), ok = new Map(), wa = [], rj = [], un = {};
+  const cx = { b: df.b || '', d: df.d || '', p: df.p || '1D', j: 0 };
+  for (const raw of String(txt).split(/\r?\n/)) {
+    let l = raw.replace(/[−–—]/g, '-').replace(/\u00a0/g, ' ').replace(/[\t|;•*]/g, ' ').replace(/\bRp\.?\s*(?=[\d(])/gi, '').replace(/%/g, '').trim().replace(/^\d+\s*[.)]\s+/, '');
+    if (!l) continue;
+    const dd = dt(l);
+    if (dd) { cx.d = dd[0]; l = l.replace(dd[1], ' ').trim(); }
+    const U = l.toUpperCase().replace(/[:,](?=\s|$)/g, ' ').replace(/[\[\]]/g, ' ');
+    const t = U.split(/\s+/).filter(x => x && !LB.test(x));
+    if (!t.length || t.every(x => FB.has(x) && x !== 'JUAL' && x !== 'SELL')) continue;
+
+    let si = -1, bi = '', code = '';
+    for (let i = 0; i < t.length; i++) {
+      const x = t[i];
+      if (SK.test(x) && !FB.has(x)) { si = i; code = x; break; }
+      if (/^[A-Z]{6}$/.test(x) && M[x.slice(4)] && !FB.has(x.slice(0, 4))) { si = i; code = x.slice(0, 4); bi = x.slice(4); break; }
+    }
+    const nums = si < 0 ? [] : t.slice(si + 1).filter(x => NUM.test(x));
+    if (si >= 0 && nums.length) {
+      if (!bi && si > 0 && /^[A-Z]{2}$/.test(t[si - 1])) bi = t[si - 1];
+      const b = bi || cx.b, ln = normNum(nums[0]), px = nums.length > 1 ? normNum(nums[1]) : NaN;
+      let r = '';
+      if (!b) r = 'broker kosong';
+      else if (!cx.d) r = 'tanggal kosong';
+      else if (nums.length < 2) r = 'harga kosong';
+      else if (!isFinite(ln) || ln === 0) r = 'lot nol atau tidak terbaca';
+      else if (!isFinite(px)) r = 'harga tidak terbaca';
+      else if (px < 1 || px > 1e5) r = 'harga di luar 1 sampai 100.000';
+      if (r) { rj.push({ l: raw, r }); continue; }
+      if (!M[b]) { (un[b] = un[b] || []).push(code); continue; }
+      const signedLot = cx.j < 0 ? -Math.abs(ln) : cx.j > 0 ? Math.abs(ln) : ln;
+      const sideTag = signedLot < 0 ? 'S' : 'B';
+      ok.set([b, cx.d, cx.p, code, sideTag].join('|'), { b, d: cx.d, p: cx.p, s: code, n: signedLot, px });
+      continue;
+    }
+    let h = !!dd;
+    const P = U.match(/(\d+)\s*(DAYS?|D|HARI|WEEKS?|W|MINGGU|BULAN|MONTH)\b|\b(HARIAN|MINGGUAN)\b/);
+    if (P) { h = true; cx.p = P[3] ? (P[3] === 'HARIAN' ? '1D' : '1W') : P[1] + (/^(D|DAYS?|HARI)$/.test(P[2]) ? 'D' : /^(W|WEEKS?|MINGGU)$/.test(P[2]) ? 'W' : 'M'); }
+    if (/\b(JUAL|SELL|SL)\b/.test(U)) { cx.j = -1; h = true; }
+    else if (/\b(BELI|BUY|BY)\b/.test(U)) { cx.j = 1; h = true; }
+    let bh = U.match(/BROKER\s+([A-Z]{2,3})\b/) || l.toUpperCase().match(/\[([A-Z]{2})\]/) || U.match(/^\s*([A-Z]{2})\s*-?\s*$/);
+    if (!bh) { const f = t.find(x => M[x]); if (f) bh = [0, f]; }
+    if (bh) { cx.b = bh[1]; h = true; }
+    if (!h) rj.push({ l: raw, r: 'baris tidak dikenali' });
+  }
+  for (const b in un) wa.push({ b, n: un[b].length, m: 'Broker ' + b + ' belum terdaftar di 23 broker: ' + un[b].length + ' baris belum disimpan' });
+  return { ok: [...ok.values()], wa, rj, un };
+}
+
+function ph(txt) {
+  const ok = [], rj = [];
+  for (const raw of String(txt).split(/\r?\n/)) {
+    const l = raw.replace(/[−–—]/g, '-').replace(/\u00a0/g, ' ').replace(/[\t|;•*]/g, ' ').replace(/\bRp\.?\s*(?=[\d(])/gi, '').trim().replace(/^\d+\s*[.)]\s+/, '');
+    if (!l) continue;
+    const t = l.toUpperCase().split(/\s+/).filter(x => x && !LB.test(x));
+    const s = t.find(x => SK.test(x) && !FB.has(x));
+    if (!s) { rj.push({ l: raw, r: 'kode saham tidak ditemukan' }); continue; }
+    const pr = [];
+    let pt = null, ab = null;
+    for (const x of t) {
+      if (x === s) continue;
+      if (/%/.test(x)) { const v = normNum(x.replace(/[()%]/g, '')); if (isFinite(v) && pt === null) pt = v; }
+      else if (/^[+-]/.test(x)) { const v = normNum(x); if (isFinite(v) && ab === null) ab = v; }
+      else if (NUM.test(x)) { const v = normNum(x.replace(/[()]/g, '')); if (isFinite(v)) pr.push(v); }
+    }
+    if (!pr.length) { rj.push({ l: raw, r: 'harga tidak ditemukan' }); continue; }
+    const p = pr[0];
+    if (!(p > 0 && p <= 1e5)) { rj.push({ l: raw, r: 'harga di luar 1 sampai 100.000' }); continue; }
+    const cp = pt !== null && 1 + pt / 100 > 0 ? rt(p / (1 + pt / 100)) : null;
+    const ca = ab !== null && p - ab > 0 ? rt(p - ab) : null;
+    let pc = 0, chk = false;
+    if (cp !== null) { pc = cp; if (ca !== null && Math.abs(cp - ca) > tk(p)) chk = true; }
+    else if (ca !== null) pc = ca;
+    else if (pr[1] > 0) pc = pr[1];
+    ok.push({ s, p, pc, chk });
+  }
+  return { ok, rj };
+}
+
+function setHK(s, p, pc) {
+  const d = iso(nowx().w);
+  if (!(p > 0)) {
+    delete D.now[s]; delete D.nt[s];
+    if (D.hist[s]) delete D.hist[s][d];
+  } else {
+    D.now[s] = p;
+    D.nt[s] = nowx().ms;
+    (D.hist[s] = D.hist[s] || {})[d] = p;
+  }
+  if (pc > 0) { D.pc[s] = pc; D.pcd[s] = d; }
+}
+
+/* ============================================================================
+   6. MESIN SKORING KUANTITATIF DEEPSEEK (ICS 0-100, WASPADA_SCALPER, BSJP/SWING)
+   ============================================================================ */
+function aggDay(d, p = '1D') {
+  const L = D.cfg.lot;
+  const map = {};
+  for (const r of D.rows) {
+    if (r.d !== d || r.p !== p) continue;
+    const catCode = bc(r.b);
+    if (!catCode) continue;
+    const o = map[r.s] || (map[r.s] = {
+      s: r.s,
+      brokers: {}, // per broker net_i (Rp) & buyAvg p_i
+      lotA: 0, lotL: 0, lotR: 0, lotFM: 0,
+      valA: 0, valL: 0, valR: 0
+    });
+    const bObj = o.brokers[r.b] || (o.brokers[r.b] = { b: r.b, cat: catCode, fm: isFastMoney(r.b), netVal: 0, netLot: 0, buyVal: 0, buyLot: 0, lastPx: r.px });
+    const rowVal = r.n * L * r.px;
+    bObj.netVal += rowVal;
+    bObj.netLot += r.n;
+    if (r.n > 0) {
+      bObj.buyVal += rowVal;
+      bObj.buyLot += r.n;
+    }
+    if (catCode === 'A') { o.lotA += r.n; o.valA += rowVal; }
+    else if (catCode === 'L') { o.lotL += r.n; o.valL += rowVal; if (isFastMoney(r.b)) o.lotFM += r.n; }
+    else if (catCode === 'R') { o.lotR += r.n; o.valR += rowVal; }
+  }
+
+  // Hitung metrik DeepSeek untuk setiap saham pada hari d
+  for (const s in map) {
+    const o = map[s];
+    let NI = 0, FM = 0, RS = 0, abNum = 0;
+    const instPos = [], fmPos = [], allPos = [], allNeg = [];
+
+    for (const b in o.brokers) {
+      const bo = o.brokers[b];
+      bo.p_i = bo.buyLot > 0 ? bo.buyVal / (bo.buyLot * L) : bo.lastPx;
+      if (bo.netVal > 0) allPos.push(bo);
+      else if (bo.netVal < 0) allNeg.push(bo);
+
+      if (bo.cat === 'A' || (bo.cat === 'L' && !bo.fm)) {
+        // Institusi Murni I
+        if (bo.netVal > 0) {
+          NI += bo.netVal;
+          abNum += bo.netVal * bo.p_i;
+          instPos.push(bo);
+        }
+      } else if (bo.fm) {
+        // Fast-money F = {MG, SQ, CP}
+        if (bo.netVal > 0) {
+          FM += bo.netVal;
+          fmPos.push(bo);
+        }
+      } else if (bo.cat === 'R') {
+        // Ritel R
+        if (bo.netVal < 0) {
+          RS += -bo.netVal;
+        }
+      }
+    }
+
+    instPos.sort((a, b) => b.netVal - a.netVal);
+    fmPos.sort((a, b) => b.netVal - a.netVal);
+    allPos.sort((a, b) => b.netVal - a.netVal);
+
+    const TotalInst = NI + FM;
+    const FMratio = TotalInst > 0 ? FM / TotalInst : 0;
+    const AB = NI > 0 ? abNum / NI : (fmPos.length ? fmPos.reduce((x, y) => x + y.netVal * y.p_i, 0) / FM : 0);
+    const top1 = instPos[0] ? instPos[0].netVal : 0;
+    const top2 = instPos[1] ? instPos[1].netVal : 0;
+    const CR2 = NI > 0 ? (top1 + top2) / NI : 0;
+
+    o.NI = NI;
+    o.FM = FM;
+    o.TotalInst = TotalInst;
+    o.FMratio = FMratio;
+    o.WASPADA_SCALPER = TotalInst > 0 && FMratio > 0.45;
+    o.RS = RS;
+    o.AB = AB;
+    o.CR2 = CR2;
+    o.topInst = instPos;
+    o.topFM = fmPos;
+    o.allPos = allPos;
+    o.allNeg = allNeg;
+  }
+  return map;
+}
+
+function zn(b) {
+  const z = D.cfg.zona;
+  return { cl: rt(b * z[0]), mn: rt(b * z[1]), tg: rt(b * z[2]), mx: rt(b * z[3]) };
+}
+
+function acc(ds) {
+  ACN++;
+  const C = D.cfg;
+  const per = {};
+  ds.forEach(d => {
+    const m = aggDay(d, '1D');
+    for (const s in m) (per[s] = per[s] || {})[d] = m[s];
+  });
+
+  // Daftar hari bursa mundur dari ds[0] untuk menghitung streak S berturut-turut
+  const tdl = [];
+  const t0 = new Date(ds[0] + 'T00:00:00');
+  for (let i = 0; i < 45; i++) {
+    if (!isOff(t0)) tdl.push(iso(t0));
+    t0.setDate(t0.getDate() - 1);
+  }
+
+  const d0 = ds[0];
+  const out = [];
+
+  for (const s in per) {
+    const o = per[s][d0];
+    if (!o) continue; // Hanya saham yang muncul pada data hari terakhir d0
+
+    // Hitung Streak S (jumlah hari bursa berurutan dengan NI_d > 0)
+    let S = 0;
+    for (const d of tdl) {
+      const x = per[s][d];
+      if (x && x.NI > 0) S++;
+      else break;
+    }
+
+    // Ambil NI_{t-1} dan NI_{t-2} untuk rumus BSJP
+    const d1 = tdl[1], d2 = tdl[2];
+    const NI_t1 = (d1 && per[s][d1]) ? per[s][d1].NI : 0;
+    const NI_t2 = (d2 && per[s][d2]) ? per[s][d2].NI : 0;
+    const M = Math.max(1, (NI_t1 + NI_t2) / 2);
+
+    const NI = o.NI;
+    const AB = o.AB;
+    const P = D.now[s] || 0;
+    const ePct = (P > 0 && AB > 0) ? ((P / AB) - 1) * 100 : null;
+    const pOK = AB >= C.pmin && AB <= C.pmax;
+
+    // Gate DeepSeek: jika NI < ambang (default 500e6) atau AB <= 0 -> ICS = 0
+    let L = 0, C_sc = 0, R_sc = 0, B_sc = 0, K_sc = 0, ICS = 0;
+    const fail = [];
+
+    if (NI < C.amb) fail.push('Net Buy Institusi Murni (' + rpShort(NI) + ') < syarat min ' + rpShort(C.amb));
+    if (AB <= 0) fail.push('AVG Bandar tidak valid (≤ 0)');
+    if (!pOK && AB > 0) fail.push('AVG Bandar (' + nf(AB, 1) + ') di luar rentang Rp' + C.pmin + '–Rp' + C.pmax);
+
+    if (NI >= C.amb && AB > 0) {
+      // 1) Likuiditas & Bonus Skala (30)
+      L = 25 * Math.min(NI / 1e9, 1) + (NI >= 1e9 ? 5 : 0);
+      // 2) CR2 (20)
+      C_sc = 20 * clamp(o.CR2 / 0.55, 0, 1);
+      // 3) Distribusi Ritel (20)
+      R_sc = 20 * clamp(o.RS / NI, 0, 1);
+      // 4) Bandar Average Edge (15)
+      if (ePct !== null) {
+        if (ePct >= -2 && ePct <= 2) B_sc = 15;
+        else if (ePct > 2 && ePct <= 4) B_sc = 15 * (4 - ePct) / 2;
+        else if (ePct >= -6 && ePct < -2) B_sc = 15 * (ePct + 6) / 4;
+        else B_sc = 0;
+      } else {
+        B_sc = 0;
+      }
+      // 5) Konsistensi Multi-Hari (15)
+      K_sc = 15 * Math.min(S / 3, 1);
+      ICS = Math.round((L + C_sc + R_sc + B_sc + K_sc) * 10) / 10;
+    }
+
+    if (o.WASPADA_SCALPER) {
+      fail.unshift('WASPADA SCALPER: Dominasi MG/SQ/CP ' + nf(o.FMratio * 100, 1) + '% (>45%) — masuk Radar Volatilitas');
+    }
+
+    // Label Sinyal: BSJP vs Swing vs No Signal
+    let signalLabel = 'No Signal';
+    if (!o.WASPADA_SCALPER && pOK) {
+      if (S === 1 && NI >= 1e9 && NI >= 1.5 * M && ePct !== null && ePct >= -2 && ePct <= 2) {
+        signalLabel = 'BSJP';
+      } else if (S >= 2 && ICS >= 55) {
+        signalLabel = 'Swing';
+      }
+    }
+
+    // Grade Ambang Skor
+    const grade = ICS >= 85 ? 'A+' : ICS >= 70 ? 'A' : ICS >= 55 ? 'B' : 'Tidak Lolos';
+
+    // Status Eksekusi Kuantitatif
+    let quantStatus = 'TUNGGU';
+    if (o.WASPADA_SCALPER) quantStatus = 'Radar Volatilitas';
+    else if (ICS >= 70 && pOK) quantStatus = 'SIAP MASUK';
+
+    const ok = quantStatus === 'SIAP MASUK';
+
+    out.push({
+      s,
+      o,
+      NI,
+      FM: o.FM,
+      TotalInst: o.TotalInst,
+      FMratio: o.FMratio,
+      WASPADA_SCALPER: o.WASPADA_SCALPER,
+      RS: o.RS,
+      AB,
+      CR2: o.CR2,
+      S,
+      M,
+      ePct,
+      pOK,
+      L, C_sc, R_sc, B_sc, K_sc,
+      ICS,
+      grade,
+      signalLabel,
+      quantStatus,
+      ok,
+      fail
+    });
+  }
+  return out;
+}
+
+function radar() {
+  if (RCm && RCm.v === DV) return RCm.r;
+  const ds = [...new Set(D.rows.filter(r => r.p === '1D').map(r => r.d))].sort().reverse();
+  let r;
+  if (!ds.length) {
+    r = { ds, list: [], pure: [], vol: [] };
+  } else {
+    const list = acc(ds).sort((a, b) => {
+      if (a.WASPADA_SCALPER !== b.WASPADA_SCALPER) return a.WASPADA_SCALPER ? 1 : -1;
+      return b.ICS - a.ICS || b.NI - a.NI;
+    });
+    let ch = 0;
+    for (const e of list) {
+      ch += mkref(e, ds[0]);
+      const q = D.ref[e.s];
+      if (q && q.lock) {
+        const neg = e.o.valA < 0 && e.o.valL < 0;
+        if (!!q.neg !== neg) { q.neg = neg; ch++; }
+      }
+    }
+    if (ch) sv();
+    r = {
+      ds,
+      list,
+      pure: list.filter(e => !e.WASPADA_SCALPER),
+      vol: list.filter(e => e.WASPADA_SCALPER)
+    };
+  }
+  RCm = { v: DV, r };
+  return r;
+}
+
+function refSt(s) {
+  const r = D.ref[s];
+  if (!r) return '';
+  if (r.bought) return 'DIBELI';
+  if (!r.lock) return '';
+  const P = D.now[s];
+  if ((P && r.z && P <= r.z.cl) || r.neg) return 'BATAL';
+  if (tdAge(r.d) > D.cfg.ra) return 'KEDALUWARSA';
+  return 'AKTIF';
+}
+
+function mkref(e, d0) {
+  const s = e.s, r = D.ref[s], c = D.cfg;
+  if (!e.ok || e.WASPADA_SCALPER || /-[WR]$/.test(s)) return 0;
+  if (r && r.lock && !r.bought && refSt(s) === 'AKTIF') {
+    if (r.sc !== e.ICS || r.ld !== d0) { r.sc = e.ICS; r.ld = d0; return 1; }
+    return 0;
+  }
+  if (r && (r.bought || r.lock)) return 0;
+  if (!(e.AB >= c.pmin && e.AB <= c.pmax)) return 0;
+  const z = zn(e.AB), P = D.now[s];
+  if (P && P <= z.cl) return 0;
+  if (tdAge(d0) > c.ra) return 0;
+  D.ref[s] = { ...(r || {}), d: d0, b: e.AB, z, sc: e.ICS, sig: e.signalLabel, lock: 1, ld: d0 };
+  return 1;
+}
+
+const cfv = s => { const r = D.cf[s]; return r && r.d === iso(nowx().w) ? r.k : [0, 0, 0, 0]; };
+
+function jamSt(w) {
+  const m = w.getHours() * 60 + w.getMinutes(), f = w.getDay() === 5;
+  if (isOff(w)) return 'luar';
+  if (m >= 950 && m < 975) return 'lelang';
+  const a = f ? [[540, 690], [840, 950]] : [[540, 720], [810, 950]];
+  if (!a.some(x => m >= x[0] && m < x[1])) return 'luar';
+  return m < 540 + D.cfg.gate.open ? 'awal' : 'buka';
+}
+
+function ah(P, PC, O, H, L, ar) {
+  const g = D.cfg.gate, chg = Math.round((P / PC - 1) * 1e4) / 100, rg = H - L;
+  const pos = H > 0 && L > 0 && rg > 0 ? (P - L) / rg : null;
+  let k;
+  if (chg <= g.fall || ar === 'ARB' || ar === 'DEKAT ARB') k = 'JATUH';
+  else if (chg <= g.drop || (O && P < O && chg < 0 && pos !== null && pos <= 0.25)) k = 'TURUN';
+  else if (chg >= g.fly) k = 'NAIK_KUAT';
+  else if (Math.abs(chg) < g.flat) k = 'FLAT';
+  else if (chg <= -g.flat) k = 'LEMAH';
+  else k = 'NAIK';
+  return { k, chg, pos };
+}
+
+function dec(e) {
+  if (DCc.has(e.s)) return DCc.get(e.s);
+  const o = dec0(e);
+  DCc.set(e.s, o);
+  return o;
+}
+
+function dec0(e) {
+  const c = D.cfg, g = c.gate, s = e.s, N = nowx(), td = iso(N.w);
+  const ref = D.ref[s] && D.ref[s].lock ? D.ref[s] : null;
+  const b = ref ? ref.b : e.AB;
+  const z = b > 0 ? (ref ? ref.z : zn(b)) : null;
+  const P = D.now[s], PC = D.pc[s];
+  const oh = D.ohl[s] && D.ohl[s].d === td ? D.ohl[s] : null;
+  const def = ihm() !== 'hijau', ppk = !!D.ppk[s];
+  const kc = cfv(s).reduce((a, x) => a + x, 0);
+  const o = { ok: 0, t: '', k: 'y', why: [], z, ar: '?', kc, def };
+  const fin = (t, k, w) => { o.t = t; o.k = k; if (w) o.why.unshift(w); return o; };
+
+  const pcOK = PC > 0 && (D.pcd[s] || '') >= lbd(N.w);
+  const L0 = pcOK ? lim(PC, td, ppk) : null;
+  if (P && L0) {
+    o.l = L0;
+    o.ar = P >= L0.ara ? 'ARA' : P <= L0.arb ? 'ARB' : (P - PC) / (L0.ara - PC) >= 0.8 ? 'DEKAT ARA' : (PC - P) / (PC - L0.arb) >= 0.8 ? 'DEKAT ARB' : 'NORMAL';
+  }
+
+  if (e.WASPADA_SCALPER) return fin('RADAR VOLATILITAS (WASPADA)', 'r', 'Dominasi scalper MG/SQ/CP ' + nf(e.FMratio * 100, 1) + '% (>45%)');
+  if (ppk) return fin('DILARANG', 'r', 'Saham masuk PPK / UMA / Suspend');
+  if (/-[WR]$/.test(s)) return fin('DILARANG', 'r', 'Waran / Rights diblokir');
+  if (o.ar === 'ARB' || o.ar === 'DEKAT ARB') return fin('DILARANG', 'r', 'Status ' + o.ar);
+
+  const rst = refSt(s);
+  if (rst === 'BATAL' || (P && z && P <= z.cl)) return fin('BATAL', 'r', rst === 'BATAL' ? 'Acuan batal' : 'Harga jebol cut loss zona ' + nf(z.cl));
+  if (rst === 'KEDALUWARSA') return fin('KEDALUWARSA', 'm', 'Acuan lebih dari ' + c.ra + ' hari bursa');
+  if (!e.ok) return fin('TUNGGU (ICS ' + nf(e.ICS, 1) + ')', 'y', e.fail[0] || 'Skor ICS di bawah 70');
+
+  const js = jamSt(N.w);
+  if (js === 'luar') return fin('SIAP PANTAU BESOK', 'm', 'Di luar jam bursa — acuan sesi berikutnya');
+  if (js === 'lelang') return fin('LELANG PENUTUPAN', 'm', 'Tunggu pembentukan harga penutupan');
+  if (!P) return fin('ISI HARGA KINI', 'm', 'Tempel harga watchlist untuk cek Edge & zona');
+  if (!pcOK) return fin('ISI CLOSE KEMARIN', 'm', 'Isi harga penutupan kemarin untuk hitung ARA/ARB');
+
+  const t0 = D.nt[s], age = t0 ? Math.round((N.ms - t0) / 6e4) : null;
+  if (!t0 || wib(t0) !== td) return fin('HARGA KEMARIN', 'r', 'Perbarui harga kini hari ini');
+  if (age > g.stale) return fin('HARGA BASI (' + age + 'm)', 'm', 'Perbarui harga kini');
+
+  const A = ah(P, PC, oh && oh.o, oh && oh.h, oh && oh.l, o.ar);
+  o.ah = A;
+  if (o.ar === 'ARA' || o.ar === 'DEKAT ARA') return fin('JANGAN KEJAR', 'y', 'Status ' + o.ar);
+  if (z && P > z.mx) return fin('JANGAN KEJAR (>+4% AVG)', 'r', 'Harga ' + nf(P) + ' melewati batas atas ' + nf(z.mx));
+  if (z && P > z.tg) return fin('TUNGGU PULLBACK', 'y', 'Tunggu turun ke zona ≤ ' + nf(z.tg));
+  if (z && P < z.mn) return fin('DI BAWAH ZONA (-2% AVG)', 'y', 'Tunggu pantulan ke ≥ ' + nf(z.mn));
+  if (A.k === 'JATUH') return fin('JATUH, JANGAN MASUK', 'r', 'Turun ' + nf(A.chg, 2) + '% hari ini');
+  if (A.k === 'TURUN') return fin('TURUN, TUNGGU STABIL', 'r', 'Turun ' + nf(A.chg, 2) + '% hari ini');
+  if (js === 'awal') return fin('AMATI GOLDEN HOUR', 'y', '15 menit pertama volatil');
+
+  const ca = calc({ modal: c.modal, e: P, rsk: c.rsk, slMode: 'pct', cl: c.tp[c.gaya][3], tp: c.tp[c.gaya].slice(0, 3), porsi: def ? c.pd : c.pn, kode: s });
+  o.r = ca;
+  if (ca.er) return fin('TIDAK BISA DIHITUNG', 'y', ca.er[0]);
+  if (ca.ideal < 1) return fin('LOT IDEAL = 0', 'y', 'Modal belum cukup untuk 1 lot sesuai risiko ' + c.rsk + '%');
+  if (ca.rr[1] === null || ca.rr[1] < c.rr[c.gaya]) return fin('R:R < MINIMAL', 'y', 'R:R TP2 (' + (ca.rr[1] ? nf(ca.rr[1], 2) : '-') + ') < ' + c.rr[c.gaya]);
+
+  const need = def ? 4 : g.conf;
+  if (kc < need) return fin('TUNGGU KONFIRMASI (' + kc + '/4)', 'y', 'Centang minimal ' + need + '/4 konfirmasi intraday');
+
+  o.ok = 1;
+  o.k = 'g';
+  o.t = def ? 'SIAP MASUK (PORSI DEFENSIF 15%)' : 'SIAP MASUK';
+  if (def) o.why.push('IHSG defensif/belum diisi — gunakan porsi kecil');
+  return o;
+}
+
+function jam() {
+  const d = jk(), m = d.getHours() * 60 + d.getMinutes(), off = isOff(d);
+  const a = (d.getDay() === 5 ? SES_J : SES_N).find(s => m >= s[0] && m < s[1]);
+  return { off, t: off ? 'Bursa libur / akhir pekan' : a ? a[2] : 'Di luar jam perdagangan bursa' };
+}
+
+/* ============================================================================
+   7. GRAFIK SVG ALIRAN DANA & KOMPONEN VISUAL
+   ============================================================================ */
+function flowSVG(s) {
+  const m = {}, L = D.cfg.lot;
+  for (const r of D.rows) {
+    if (r.p !== '1D' || (s && r.s !== s)) continue;
+    const c = bc(r.b);
+    if (!c) continue;
+    const o = m[r.d] || (m[r.d] = { I: 0, FM: 0, R: 0 });
+    const val = r.n * r.px * L;
+    if (c === 'A' || (c === 'L' && !isFastMoney(r.b))) o.I += val;
+    else if (isFastMoney(r.b)) o.FM += val;
+    else if (c === 'R') o.R += val;
+  }
+  const ds = Object.keys(m).sort().slice(-10);
+  if (!ds.length) return '<p class="sub">Belum ada data 1D untuk ditampilkan pada grafik.</p>';
+  const W = 340, H = 135, M = H / 2, g = W / ds.length, b = g / 4.2;
+  const mx = Math.max(1, ...ds.flatMap(d => [m[d].I, m[d].FM, m[d].R].map(Math.abs)));
+  const h = v => Math.abs(v) / mx * (M - 16);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik aliran dana 10 hari"><line x1="0" x2="${W}" y1="${M}" y2="${M}" stroke="var(--bd2)" stroke-width="1"/>`;
+  ds.forEach((d, i) => {
+    const x = i * g + b * 0.6;
+    [['I', 'var(--up)'], ['FM', 'var(--fm)'], ['R', 'var(--ri)']].forEach(([k, col], j) => {
+      const v = m[d][k], ht = Math.max(v ? 1.5 : 0, h(v));
+      svg += `<rect fill="${col}" x="${(x + j * b).toFixed(1)}" y="${(v >= 0 ? M - ht : M).toFixed(1)}" width="${Math.max(b - 1.5, 1.5).toFixed(1)}" height="${ht.toFixed(1)}" rx="1"><title>${k === 'I' ? 'Institusi Murni' : k === 'FM' ? 'Fast-Money (MG/SQ/CP)' : 'Ritel'} ${d}: ${rpShort(v)}</title></rect>`;
+    });
+    svg += `<text fill="var(--mu)" font-size="8.5" font-family="JetBrains Mono,monospace" x="${(x + b * 1.5).toFixed(1)}" y="${H - 2}" text-anchor="middle">${d.slice(8)}/${d.slice(5, 7)}</text>`;
+  });
+  return svg + `</svg><p class="sub" style="margin-top:6px"><span class="ok">■ Institusi Murni</span> · <span class="FM">■ Fast-Money (MG/SQ/CP)</span> · <span class="R">■ Ritel</span> · Maks skala: ${rpShort(mx)}</p>`;
+}
+
+const hnNet = (e0, c) => e0 > 0 && c > 0 ? (c * (1 - D.cfg.fj) - e0 * (1 + D.cfg.fb)) / (e0 * (1 + D.cfg.fb)) * 100 : null;
+
+function hnSum() {
+  const L = Object.entries(D.ref).filter(([s, r]) => r && r.h && Object.keys(r.h).length);
+  const K = [1, 3, 5, 10], c = D.cfg;
+  if (!L.length) return '<p class="sub">Belum ada data evaluasi H+N. Buka detail kartu saham di Radar untuk mengisi Close H+1, H+3, H+5, H+10.</p>';
+  const net = (r, k) => hnNet(r.bp || (r.z && r.z.tg) || r.b, r.h[k]);
+  const avg = K.map(k => {
+    const a = L.map(([s, r]) => net(r, k)).filter(x => x !== null);
+    return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+  });
+  const cl = n => n === null ? '' : n >= 0 ? 'ok' : 'rd';
+  return `<div class="ow"><table><thead><tr><th>Saham</th><th>Acuan</th>${K.map(k => `<th>H+${k}</th>`).join('')}</tr></thead><tbody>${L.map(([s, r]) => `<tr><td class="mono"><b>${esc(s)}</b></td><td class="mono">${nf(r.bp || (r.z && r.z.tg) || r.b || 0)}</td>${K.map(k => { const n = net(r, k); return `<td class="mono ${cl(n)}">${n === null ? '-' : pct(n)}</td>`; }).join('')}</tr>`).join('')}</tbody><tfoot><tr><th>Rata-rata</th><th></th>${avg.map(a => `<th class="${cl(a)}">${a === null ? '-' : pct(a)}</th>`).join('')}</tr></tfoot></table></div><p class="sub" style="margin-top:6px">Hasil bersih setelah fee beli ${nf(c.fb * 100, 2)}% &amp; jual ${nf(c.fj * 100, 2)}%.</p>`;
+}
+
+/* ============================================================================
+   8. RENDER 6 TAB (LAZY RENDERING RINGAN & PRESISI)
+   ============================================================================ */
+const TABS = [
+  ['sum', 'Command', 'M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z'],
+  ['rek', 'Input', 'M4 20V10m6 10V4m6 16v-7m4 7H2'],
+  ['rad', 'Radar', 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 9l6-6'],
+  ['kal', 'Kalkulator', 'M5 3h14v18H5zM8 7h8M8 12h2m4 0h2M8 16h2m4 0h2'],
+  ['por', 'Portofolio', 'M3 7h18v13H3zM9 7V4h6v3'],
+  ['set', 'Prompt & Atur', 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3m0 14v3M2 12h3m14 0h3']
+];
+
+const ic = p => `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
+
+function nav() {
+  $('#nv').innerHTML = TABS.map(t => `<button type="button" data-a="go" data-t="${t[0]}" ${T === t[0] ? 'aria-current="page"' : ''}>${ic(t[2])}<span>${t[1]}</span></button>`).join('');
+}
+
+function bn() {
+  const h = [], td = iso(jk());
+  if (er_) h.push(`<div class="bn e" role="alert"><span>✗ ${esc(er_)}</span></div>`);
+  if (!D.bk || Date.now() - D.bk > 3 * 864e5) {
+    h.push(`<div class="bn"><span>⚠ ${D.bk ? 'Backup terakhir > 3 hari lalu' : 'Belum pernah unduh backup JSON'}. Simpan cadangan berkala.</span><button type="button" class="cp" data-a="dljson">Unduh JSON</button></div>`);
+  }
+  const P = arp(td);
+  if (P.u < '9999') h.push(`<div class="bn"><span>ℹ Aturan ARA/ARB saat ini berlaku s.d. ${fd(P.u)} (verifikasi BEI/IDX).</span></div>`);
+  if (modalWarn()) h.push(`<div class="bn"><span>⚠ Modal tercatat ${rp(D.cfg.modal)}. Pastikan angka benar.</span><button type="button" class="cp" data-a="mok">Konfirmasi Benar</button></div>`);
+  $('#bn').innerHTML = h.join('');
+
+  const m = ihm(), d = m === 'hijau';
+  const lp = $('#lp');
+  if (lp) {
+    lp.className = 'pill ' + (d ? 'ok' : m ? 'rd' : 'wn');
+    lp.textContent = d ? '● IHSG Hijau' : m === 'merah' ? '▼ IHSG Merah' : m === 'ma50' ? '⚠ IHSG < MA50' : '○ IHSG Belum Diisi';
+  }
+}
+
+const kv = (a, b, c = '') => `<div class="kv"><span>${a}</span><b class="${c}">${b}</b></div>`;
+
+function rsum() {
+  const c = D.cfg, R = radar();
+  const siapList = R.pure.filter(e => e.quantStatus === 'SIAP MASUK');
+  const execList = R.pure.filter(e => dec(e).ok);
+  const td = lbd(), act = D.port.filter(x => x.st === 'Aktif');
+  const ex = act.reduce((s, x) => s + x.e * x.lot * c.lot * (1 + c.fb), 0) / c.modal * 100;
+  const pl = act.reduce((s, x) => D.now[x.s] ? s + pnl(x.e, D.now[x.s], x.lot) : s, 0);
+  const sx = stats(closed().map(x => pnl(x.e, x.x, x.lot)));
+  const rowsToday = D.rows.filter(r => r.d === td && r.p === '1D');
+  const J = jam();
+
+  if (D.sop.d !== td) { D.sop = { d: td }; sv(); }
+
+  const stp = [
+    ['Pilih Mode IHSG hari ini', !!ihm(), 'sum'],
+    ['Input data Broker Activity 1D', rowsToday.length > 0, 'rek'],
+    ['Input data broker Ritel (XL/XC/PD/EP/YP/KK)', rowsToday.some(r => bc(r.b) === 'R'), 'rek'],
+    ['Tempel harga Watchlist hari ini', Object.values(D.nt).some(t => wib(t) === iso(jk())), 'rad']
+  ];
+
+  return `
+    <div class="g-kpi" style="margin-bottom:12px">
+      <div class="kp"><small>SIAP MASUK (ICS ≥ 70)</small><b class="ok">${siapList.length} <span class="mu" style="font-size:12px">(${execList.length} terkonfirmasi)</span></b><span>${R.vol.length} di Radar Volatilitas</span></div>
+      <div class="kp"><small>EKSPOSUR MODAL</small><b>${nf(ex, 1)}%</b><span>Batas normal ${nf(c.pn * 100)}%</span></div>
+      <div class="kp"><small>PNL POSISI AKTIF</small><b class="${pl >= 0 ? 'ok' : 'rd'}">${rp(pl)}</b><span>${act.length} posisi terbuka</span></div>
+      <div class="kp"><small>WIN RATE JURNAL</small><b>${sx.wr === null ? '-' : nf(sx.wr, 1) + '%'}</b><span>${sx.n} trade tertutup</span></div>
+    </div>
+
+    <div class="g2">
+      <section class="cd">
+        <div class="ch"><h2>Status Bursa &amp; Mode Risiko</h2><span class="tg ${J.off ? 'rd' : 'ok'}">${J.off ? 'Libur' : 'Hari Bursa'}</span></div>
+        <p id="jt" style="margin:0 0 10px;font-weight:500">${esc(J.t)}</p>
+        <div class="row">
+          ${[['hijau', 'IHSG Hijau (Normal)'], ['merah', 'IHSG Merah (Defensif)'], ['ma50', 'IHSG < MA50 (Defensif)']].map(m => `<button type="button" class="cp" aria-pressed="${ihm() === m[0]}" data-a="ih" data-v="${m[0]}">${m[1]}</button>`).join('')}
+        </div>
+        <p class="sub" style="margin-top:8px">Mode Defensif otomatis memangkas porsi maksimal menjadi <b>${nf(c.pd * 100)}%</b> dan mewajibkan 4/4 konfirmasi intraday.</p>
+      </section>
+
+      <section class="cd">
+        <div class="ch"><h2>Alur Kerja Harian</h2></div>
+        ${stp.map(s => `<div class="kv"><span class="${s[1] ? 'ok' : 'wn'}">${s[1] ? '✓' : '○'} ${s[0]}</span>${s[1] ? '<span class="tg ok">Selesai</span>' : `<button type="button" class="cp" data-a="go" data-t="${s[2]}">Buka</button>`}</div>`).join('')}
+      </section>
+    </div>
+
+    <div class="g2">
+      <section class="cd">
+        <div class="ch"><h2>Top 5 Radar Institusi</h2><button type="button" class="cp" data-a="go" data-t="rad">Lihat Semua (${R.list.length})</button></div>
+        ${R.pure.length ? R.pure.slice(0, 5).map(e => `
+          <div class="kv" style="cursor:pointer" data-a="opd" data-s="${esc(e.s)}">
+            <div>
+              <b class="mono" style="font-size:13.5px">${esc(e.s)}</b>
+              <span class="tg ${e.ICS >= 85 ? 'ok' : e.ICS >= 70 ? 'ac' : 'wn'}">${e.grade} · ${nf(e.ICS, 1)}</span>
+              ${e.signalLabel !== 'No Signal' ? `<span class="tg ${e.signalLabel === 'BSJP' ? 'lo' : 'ok'}">${e.signalLabel}</span>` : ''}
+            </div>
+            <div style="text-align:right">
+              <div class="mono" style="font-size:12px"><b>${rpShort(e.NI)}</b></div>
+              <small class="mu">${esc(e.quantStatus)}</small>
+            </div>
+          </div>
+        `).join('') : '<p class="sub">Belum ada data broker 1D. Masuk ke tab <b>Input</b> untuk menempel data Stockbit.</p>'}
+      </section>
+
+      <section class="cd">
+        <div class="ch"><h2>Aliran Dana Institusi vs Ritel (10 Hari)</h2></div>
+        ${flowSVG(null)}
+      </section>
+    </div>
+
+    <section class="cd">
+      <div class="ch"><h2>Checklist Disiplin SOP</h2><button type="button" class="cp" data-a="sopr">Reset Centang</button></div>
+      ${SOPI.map((t, i) => `<label class="chk-row"><input type="checkbox" data-sop="${i}" ${D.sop[i] ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('')}
+    </section>
+  `;
+}
+
+function pvh() {
+  const r = RK.res;
+  if (!r) return '';
+  return `
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)">
+      <div class="g3" style="margin-bottom:10px">
+        <div class="kp"><small>BARIS VALID</small><b class="ok">${r.ok.length}</b></div>
+        <div class="kp"><small>PERINGATAN BROKER</small><b class="wn">${r.wa.length}</b></div>
+        <div class="kp"><small>DITOLAK / RUSAK</small><b class="rd">${r.rj.length}</b></div>
+      </div>
+      ${r.wa.map(w => `<div class="bn"><span>⚠ ${esc(w.m)}</span><div class="row">${['A', 'L', 'R'].map(k => `<button type="button" class="cp" data-a="ab" data-b="${esc(w.b)}" data-k="${k}">+ ${esc(w.b)} ke ${k === 'A' ? 'Asing' : k === 'L' ? 'Lokal' : 'Ritel'}</button>`).join('')}</div></div>`).join('')}
+      ${r.ok.length ? `<div class="ow"><table><thead><tr><th>Saham</th><th>Broker</th><th>Kelompok</th><th>Tanggal</th><th>Per.</th><th>Net Lot</th><th>Avg</th></tr></thead><tbody>${r.ok.slice(0, 40).map(x => {
+        const catCode = bc(x.b);
+        const catLabel = isFastMoney(x.b) ? 'Fast-Money' : catCode === 'A' ? 'Asing' : catCode === 'L' ? 'Lokal Inst' : 'Ritel';
+        return `<tr><td class="mono"><b>${esc(x.s)}</b></td><td class="mono ${isFastMoney(x.b) ? 'FM' : catCode}">${esc(x.b)}</td><td>${catLabel}</td><td>${fd(x.d)}</td><td>${esc(x.p)}</td><td class="mono ${x.n < 0 ? 'rd' : 'ok'}">${nf(x.n, 1)}</td><td class="mono">${nf(x.px, 1)}</td></tr>`;
+      }).join('')}</tbody></table></div>${r.ok.length > 40 ? `<p class="sub">Menampilkan 40 dari ${r.ok.length} baris.</p>` : ''}` : ''}
+      ${r.rj.length ? `<details open><summary>Baris tidak dikenali (${r.rj.length})</summary><ul>${r.rj.map(x => `<li class="rd"><span class="mono">${esc(x.l)}</span>: ${esc(x.r)}</li>`).join('')}</ul></details>` : ''}
+      <div class="row"><button type="button" class="b1" data-a="rsv" ${r.ok.length ? '' : 'disabled'}>Simpan ${r.ok.length} Baris ke Database</button></div>
+    </div>
+  `;
+}
+
+function rrek() {
+  if (!RK.d) RK.d = iso(jk());
+  const m = {};
+  for (const r of D.rows) {
+    const k = r.d + '|' + r.p;
+    const o = m[k] || (m[k] = { A: new Set(), L: new Set(), R: new Set(), n: 0 });
+    const c = bc(r.b);
+    if (c) o[c].add(r.b);
+    o.n++;
+  }
+  const ks = Object.keys(m).sort().reverse().slice(0, 14);
+
+  return `
+    <section class="cd">
+      <div class="ch"><h2>Smart Parser — Broker Activity Stockbit</h2><button type="button" class="cp" data-a="ctoh">Isi Contoh Teks</button></div>
+      <p class="sub">Tempel hasil OCR dari Prompt 1. Sistem otomatis mengenali sisi Beli (+) &amp; Jual (-), satuan K/RB/JT/M/B, serta mengelompokkan ke 23 broker.</p>
+      <div class="g3">
+        <label>Broker Default (jika tidak tertulis di teks)<input data-i="rb" value="${esc(RK.b)}" autocapitalize="characters" placeholder="Contoh: AK"></label>
+        <label>Tanggal Default<input type="date" data-i="rd" value="${RK.d}"></label>
+        <label>Periode Default<select data-i="rp">${['1D', '1W', '2W', '1M'].map(x => `<option ${x === RK.p ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+      </div>
+      <label style="margin-top:8px">Tempel Teks Broker Activity<textarea id="rt" rows="7" data-i="rtx" placeholder="Broker AK 1 hari 08-12-2026&#10;Beli&#10;INET | Lot: 45,2K | Avg: 244&#10;Jual&#10;BRPT | Lot: 12K | Avg: 780">${esc(RK.txt)}</textarea></label>
+      <div class="row"><button type="button" class="b1" data-a="rpv">Baca &amp; Pratinjau</button><button type="button" data-a="rclr">Bersihkan</button></div>
+      <div id="pv">${pvh()}</div>
+    </section>
+
+    <section class="cd">
+      <div class="ch"><h2>Kelengkapan Data Tersimpan</h2></div>
+      ${ks.length ? `<div class="ow"><table><thead><tr><th>Tanggal · Periode</th><th>Asing (8)</th><th>Lokal (9)</th><th>Ritel (6)</th><th>Total Baris</th><th>Aksi</th></tr></thead><tbody>${ks.map(k => {
+        const o = m[k], [d, p] = k.split('|');
+        return `<tr><td><b>${fd(d)}</b> · <span class="tg">${p}</span></td><td class="A mono">${o.A.size}/8</td><td class="L mono">${o.L.size}/9</td><td class="R mono">${o.R.size ? o.R.size + '/6' : '⚠ 0/6'}</td><td class="mono">${o.n}</td><td><button type="button" class="cp bx" style="min-height:26px;padding:0 8px" data-a="deldt" data-d="${d}" data-p="${p}">Hapus</button></td></tr>`;
+      }).join('')}</tbody></table></div>` : '<p class="sub">Belum ada data broker tersimpan.</p>'}
+    </section>
+
+    <section class="cd">
+      <div class="ch"><h2>Klasifikasi Sektor Kustom</h2></div>
+      <div class="g2">
+        <label>Kode Saham (4 huruf)<input id="kc" autocapitalize="characters" placeholder="BUVA"></label>
+        <label>Nama Sektor<input id="kn" list="sl" placeholder="Properti & Real Estat"></label>
+      </div>
+      <datalist id="sl">${[...new Set([...Object.values(SMP), 'Lainnya'])].map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+      <div class="row"><button type="button" data-a="sks">Simpan Sektor Emiten</button></div>
+    </section>
+  `;
+}
+
+const FL_RAD = {
+  all: () => true,
+  siap: e => e.quantStatus === 'SIAP MASUK',
+  bsjp: e => e.signalLabel === 'BSJP',
+  swing: e => e.signalLabel === 'Swing',
+  ap: e => !e.WASPADA_SCALPER && e.ICS >= 85,
+  vol: e => e.WASPADA_SCALPER
+};
+
+function renderRadarCard(e) {
+  const d = dec(e);
+  const P = D.now[e.s];
+  const scoreCol = e.WASPADA_SCALPER ? 'var(--dn)' : e.ICS >= 85 ? 'var(--up)' : e.ICS >= 70 ? 'var(--ac)' : 'var(--wn)';
+  const top2Str = e.WASPADA_SCALPER
+    ? e.o.topFM.slice(0, 2).map(x => `${x.b} (${rpShort(x.netVal)})`).join(', ') || '-'
+    : e.o.topInst.slice(0, 2).map(x => `${x.b} (${rpShort(x.netVal)})`).join(', ') || '-';
+
+  return `
+    <article class="rcard ${e.WASPADA_SCALPER ? 'vol' : e.ok ? 'siap' : ''}" data-a="opd" data-s="${esc(e.s)}">
+      <div class="rtop">
+        <div>
+          <span class="rtick mono">${esc(e.s)}</span>
+          <span class="tg mu">${esc(sec(e.s))}</span>
+          ${e.WASPADA_SCALPER
+            ? `<span class="tg rd">⚠ WASPADA SCALPER (${nf(e.FMratio * 100, 0)}%)</span>`
+            : `<span class="tg ${e.ICS >= 85 ? 'ok' : e.ICS >= 70 ? 'ac' : 'wn'}">Grade ${e.grade}</span>`}
+          ${e.signalLabel !== 'No Signal' ? `<span class="tg ${e.signalLabel === 'BSJP' ? 'lo' : 'ok'}">${e.signalLabel}</span>` : ''}
+        </div>
+        <div class="rscore mono" style="color:${scoreCol}">
+          ${nf(e.ICS, 1)}
+          <small style="display:block;font-size:10px;color:var(--mu);font-weight:500">ICS / 100</small>
+        </div>
+      </div>
+
+      <div class="rbar"><i style="width:${clamp(e.ICS, 0, 100)}%;background:${scoreCol}"></i></div>
+
+      <div class="rgrid">
+        <div><small>NET INST MURNI</small><b class="mono">${rpShort(e.NI)}</b></div>
+        <div><small>CR2 · STREAK</small><b class="mono">${nf(e.CR2 * 100, 0)}% · ${e.S}H</b></div>
+        <div><small>AVG vs KINI</small><b class="mono">${nf(e.AB, 0)} / ${P ? nf(P, 0) : '-'}</b></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11.5px;gap:6px">
+        <span class="mu" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Top: <b style="color:var(--tx2)">${esc(top2Str)}</b></span>
+        <span class="tg ${e.WASPADA_SCALPER ? 'rd' : d.ok ? 'ok' : e.ok ? 'ac' : 'wn'}">${esc(e.WASPADA_SCALPER ? 'Radar Volatilitas' : d.t)}</span>
+      </div>
+    </article>
+  `;
+}
+
+function rlist() {
+  const R = RC;
+  if (!R.ds.length) {
+    return `<div class="cd"><p>Belum ada data broker 1D.</p><button type="button" class="b1" data-a="go" data-t="rek">Buka Tab Input</button></div>`;
+  }
+  const q = FQ.toUpperCase();
+  const filtered = R.list.filter(e => (!q || e.s.includes(q)) && FL_RAD[FC](e));
+  if (!filtered.length) return '<p class="sub">Tidak ada saham yang cocok dengan filter saat ini.</p>';
+
+  const pureList = filtered.filter(e => !e.WASPADA_SCALPER);
+  const volList = filtered.filter(e => e.WASPADA_SCALPER);
+
+  let html = '';
+  if (pureList.length) {
+    html += `<div class="ch" style="margin-top:8px"><h3>Radar Institusi Utama (${pureList.length})</h3><span class="sub">Institusi Murni ≥ ${rpShort(D.cfg.amb)}</span></div>`;
+    html += `<div class="g2">${pureList.map(renderRadarCard).join('')}</div>`;
+  }
+  if (volList.length) {
+    html += `<div class="ch" style="margin-top:16px"><h3 class="rd">⚠ Radar Volatilitas / Gorengan (${volList.length})</h3><span class="sub">Dominasi Fast-Money (MG/SQ/CP > 45%) — Diblokir dari SIAP MASUK</span></div>`;
+    html += `<div class="g2">${volList.map(renderRadarCard).join('')}</div>`;
+  }
+  return html;
+}
+
+function rrad() {
+  RC = radar();
+  const filters = [
+    ['all', `Semua (${RC.list.length})`],
+    ['siap', `SIAP MASUK (${RC.pure.filter(e => e.ok).length})`],
+    ['bsjp', `BSJP (${RC.pure.filter(e => e.signalLabel === 'BSJP').length})`],
+    ['swing', `Swing (${RC.pure.filter(e => e.signalLabel === 'Swing').length})`],
+    ['ap', 'Grade A+ (≥85)'],
+    ['vol', `Radar Volatilitas (${RC.vol.length})`]
+  ];
+
+  return `
+    <section class="cd">
+      <div class="ch"><h2>Tempel Harga Watchlist (Update Edge &amp; Zona)</h2>${RC.ds.length ? `<span class="tg ac">Data Broker: ${fd(RC.ds[0])}</span>` : ''}</div>
+      <textarea id="hp" rows="2" placeholder="Contoh: INET 244 +5,17%&#10;BRPT 780 +1,3%"></textarea>
+      <div class="row">
+        <button type="button" class="b1" data-a="hpx">Update Harga Watchlist</button>
+        <button type="button" class="cp" data-a="cps">Salin Kode SIAP MASUK</button>
+      </div>
+      <div id="hpr"></div>
+    </section>
+
+    <div class="g2" style="align-items:end;margin-bottom:8px">
+      <label>Cari Kode Saham<input id="fq" data-i="fq" value="${esc(FQ)}" autocapitalize="characters" placeholder="Ketik kode emiten..."></label>
+      <div class="row" style="margin-top:0">${filters.map(f => `<button type="button" class="cp" aria-pressed="${FC === f[0]}" data-a="fc" data-v="${f[0]}">${f[1]}</button>`).join('')}</div>
+    </div>
+
+    <div id="rl">${rlist()}</div>
+  `;
+}
+
+/* Detail Drawer Saham (Klik Kartu Radar) */
+function renderDrawerContent(s) {
+  const R = radar();
+  const e = R.list.find(x => x.s === s);
+  if (!e) return '';
+  const d = dec(e);
+  const c = D.cfg;
+  const P = D.now[s] || '';
+  const PC = D.pc[s] || '';
+  const oh = (D.ohl[s] && D.ohl[s].d === iso(nowx().w)) ? D.ohl[s] : {};
+  const z = e.AB > 0 ? zn(e.AB) : null;
+  const ref = D.ref[s] || {};
+  const H = ref.h || {};
+  const e0 = ref.bp || (z ? z.tg : e.AB);
+
+  return `
+    <div class="ch">
+      <div>
+        <h2 class="mono" style="font-size:18px">${esc(s)} <span class="tg mu">${esc(sec(s))}</span></h2>
+        <div class="row" style="margin-top:4px">
+          <span class="tg ${e.WASPADA_SCALPER ? 'rd' : e.ICS >= 85 ? 'ok' : e.ICS >= 70 ? 'ac' : 'wn'}">ICS ${nf(e.ICS, 1)} (Grade ${e.grade})</span>
+          <span class="tg ${e.signalLabel === 'BSJP' ? 'lo' : e.signalLabel === 'Swing' ? 'ok' : ''}">${e.signalLabel}</span>
+          <span class="tg ${e.WASPADA_SCALPER ? 'rd' : d.ok ? 'ok' : 'wn'}">${esc(e.WASPADA_SCALPER ? 'Radar Volatilitas' : d.t)}</span>
+        </div>
+      </div>
+      <button type="button" data-a="cldrw">Tutup ✕</button>
+    </div>
+
+    ${d.why.length ? `<div class="bn ${d.k === 'r' ? 'e' : d.ok ? 'ok' : ''}"><span>${d.why.map(esc).join(' · ')}</span></div>` : ''}
+
+    <div class="g3" style="margin-bottom:10px">
+      <div class="kp"><small>INSTITUSI MURNI (NI)</small><b class="ok">${rpShort(e.NI)}</b><span>${e.o.topInst.length} broker net buy</span></div>
+      <div class="kp"><small>FAST-MONEY (MG/SQ/CP)</small><b class="FM">${rpShort(e.FM)}</b><span>Rasio ${nf(e.FMratio * 100, 1)}%</span></div>
+      <div class="kp"><small>NET SELL RITEL (RS)</small><b class="R">${rpShort(e.RS)}</b><span>CR2: ${nf(e.CR2 * 100, 1)}% · Streak ${e.S}H</span></div>
+    </div>
+
+    ${z ? `
+      <div class="cd" style="background:var(--sf2);padding:10px">
+        <div class="ch" style="margin-bottom:6px"><h3>Peta Harga &amp; Bandar Average Edge</h3><span class="mono">AVG Bandar: <b>${nf(e.AB, 1)}</b> ${e.ePct !== null ? `(${pct(e.ePct)})` : ''}</span></div>
+        ${kv('Zona Entry Ideal (-2% s.d. +2% AVG)', `${nf(z.mn)} – ${nf(z.tg)}`, 'ok')}
+        ${kv('Batas Maksimal Kejar (+4% AVG)', nf(z.mx), 'wn')}
+        ${kv('Cut Loss Zona (-3% AVG)', nf(z.cl), 'rd')}
+      </div>
+    ` : ''}
+
+    <details open>
+      <summary>Rincian 5 Komponen Skor Kuantitatif (ICS = ${nf(e.ICS, 1)} / 100)</summary>
+      <div style="margin-top:6px">
+        ${kv('1. Likuiditas & Bonus Skala ≥1M (maks 30)', nf(e.L, 1) + ' poin')}
+        ${kv('2. Konsentrasi Top-2 / CR2 ' + nf(e.CR2 * 100, 1) + '% (maks 20)', nf(e.C_sc, 1) + ' poin')}
+        ${kv('3. Distribusi Jual Ritel (maks 20)', nf(e.R_sc, 1) + ' poin')}
+        ${kv('4. Bandar Average Edge ' + (e.ePct !== null ? pct(e.ePct) : 'belum ada harga') + ' (maks 15)', nf(e.B_sc, 1) + ' poin')}
+        ${kv('5. Konsistensi Multi-Hari S=' + e.S + ' hari (maks 15)', nf(e.K_sc, 1) + ' poin')}
+      </div>
+    </details>
+
+    <details>
+      <summary>Daftar Broker Pembeli &amp; Penjual Hari Terakhir</summary>
+      <p class="sub" style="margin-top:6px"><b>Net Buy:</b> ${e.o.allPos.map(b => `<span class="tg ${b.fm ? 'rd' : b.cat}">${b.b} ${rpShort(b.netVal)} @${nf(b.p_i, 0)}</span>`).join(' ') || '-'}</p>
+      <p class="sub"><b>Net Sell:</b> ${e.o.allNeg.slice(0, 8).map(b => `<span class="tg">${b.b} ${rpShort(b.netVal)}</span>`).join(' ') || '-'}</p>
+    </details>
+
+    <details>
+      <summary>Grafik Aliran Dana Saham ${esc(s)}</summary>
+      <div style="margin-top:8px">${flowSVG(s)}</div>
+    </details>
+
+    <div class="cd" style="margin-top:10px;padding:10px">
+      <h3 style="margin:0 0 8px;font-size:13px">Input Harga Live &amp; OHLC Hari Ini</h3>
+      <div class="g3">
+        <label>Harga Kini<input inputmode="decimal" data-i="hk" data-s="${esc(s)}" value="${P}"></label>
+        <label>Close Kemarin<input inputmode="decimal" data-i="pcx" data-s="${esc(s)}" value="${PC}"></label>
+        <label>Open<input inputmode="decimal" data-i="oh" data-k="o" data-s="${esc(s)}" value="${oh.o || ''}"></label>
+        <label>High<input inputmode="decimal" data-i="oh" data-k="h" data-s="${esc(s)}" value="${oh.h || ''}"></label>
+        <label>Low<input inputmode="decimal" data-i="oh" data-k="l" data-s="${esc(s)}" value="${oh.l || ''}"></label>
+      </div>
+      <label class="chk-row" style="margin-top:6px"><input type="checkbox" data-ppk="${esc(s)}" ${D.ppk[s] ? 'checked' : ''}><span>Blokir saham ini (Masuk PPK / UMA / Suspend)</span></label>
+    </div>
+
+    <div class="cd" style="padding:10px">
+      <h3 style="margin:0 0 6px;font-size:13px">Checklist 4 Konfirmasi Intraday (${d.kc}/4)</h3>
+      ${KL.map((t, i) => `<label class="chk-row"><input type="checkbox" data-cf="${esc(s)}:${i}" ${cfv(s)[i] ? 'checked' : ''}><span><b>K${i + 1}:</b> ${esc(t)}</span></label>`).join('')}
+    </div>
+
+    <details>
+      <summary>Evaluasi Performa H+1, H+3, H+5, H+10</summary>
+      <div class="g3" style="margin-top:8px">
+        ${[1, 3, 5, 10].map(k => {
+          const n = hnNet(e0, H[k]);
+          return `<label>Close H+${k}<input inputmode="decimal" data-i="hn" data-s="${esc(s)}" data-k="${k}" value="${H[k] || ''}"><span id="hr-${esc(s)}-${k}" class="mono ${n === null ? '' : n >= 0 ? 'ok' : 'rd'}">${n === null ? '' : pct(n)}</span></label>`;
+        }).join('')}
+      </div>
+    </details>
+
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="b1" data-a="beli" data-s="${esc(s)}">Eksekusi / Catat Beli ${esc(s)}</button>
+      <button type="button" data-a="tokal" data-s="${esc(s)}">Hitung di Kalkulator Hybrid</button>
+    </div>
+  `;
+}
+
+/* Kalkulator Hybrid (SL Persen atau SL Harga Support Manual) */
+function kout() {
+  const c = D.cfg, g = c.tp[c.gaya], def = dfn();
+  if (KV.e === '') return '<p class="sub">Isi <b>Harga Beli</b> untuk menghitung ukuran posisi, fraksi BEI, dan validasi risiko.</p>';
+
+  const slDefaultVal = KV.slVal !== '' ? normNum(KV.slVal) : (KV.slMode === 'pct' ? g[3] : NaN);
+  const r = calc({
+    modal: c.modal,
+    e: normNum(KV.e),
+    rsk: c.rsk,
+    slMode: KV.slMode,
+    cl: KV.slMode === 'pct' ? slDefaultVal : g[3],
+    slPrice: KV.slMode === 'price' ? slDefaultVal : 0,
+    tp: g.slice(0, 3),
+    lot: KV.l.trim(),
+    porsi: def ? c.pd : c.pn,
+    kode: KV.k.toUpperCase()
+  });
+
+  if (r.er) return `<div class="bn e"><span>✗ ${r.er.map(esc).join(' · ')}</span></div>`;
+
+  const pp = i => pnl(r.E, r.tp[i], r.lot) / r.mod * 100;
+  return `
+    ${r.w.length ? `<div class="bn e"><span>⚠ ${r.w.map(esc).join('<br>')}</span></div>` : ''}
+    ${kv('Harga Entry (Valid Fraksi BEI)', nf(r.E))}
+    ${kv('Cut Loss (Valid Fraksi BEI)', `${nf(r.CL)} (${pct(r.clp, 2)})`, 'rd')}
+    ${r.tp.map((x, i) => kv(`Target Profit ${i + 1} (+${g[i]}%)`, `${nf(x)} · <span class="ok">${rp(r.pT[i])}</span> (${pct(r.mod ? pp(i) : 0)}) · R:R ${r.rr[i] ? '1:' + nf(r.rr[i], 2) : '-'}`)).join('')}
+    ${kv('Estimasi Rugi Bersih di CL (termasuk fee)', rp(r.pCL), 'rd')}
+    ${kv('Risiko Bersih per 1 Lot', rp(r.rl))}
+    ${kv('Lot Maksimal Berbasis Risiko (' + nf(c.rsk, 1) + '%)', r.lotR + ' lot')}
+    ${kv('Lot Maksimal Berbasis Porsi (' + nf((def ? c.pd : c.pn) * 100) + '%)', r.lotP + ' lot')}
+    ${kv('LOT IDEAL REKOMENDASI', `<span style="font-size:16px" class="${r.ideal < 1 ? 'rd' : 'ok'}">${r.ideal} LOT (${nf(r.ideal * 100)} lembar)</span>`)}
+    ${kv('Modal Terpakai', rp(r.mod))}
+    ${kv('Harga Impas / BEP (setelah fee beli+jual)', nf(r.bep))}
+    <p class="sub" style="margin-top:8px">${esc(SAR[c.gaya])}</p>
+  `;
+}
+
+function rkal() {
+  const c = D.cfg, g = c.tp[c.gaya];
+  if (KV.slVal === '' && KV.slMode === 'pct') KV.slVal = String(g[3]);
+
+  return `
+    <section class="cd">
+      <div class="ch"><h2>Kalkulator Position Sizing Hybrid</h2><span class="tg ac">Fee Beli ${nf(c.fb * 100, 2)}% · Jual ${nf(c.fj * 100, 2)}%</span></div>
+      <div class="g3">
+        <label>Kode Saham (Opsional)<input data-i="kk" value="${esc(KV.k)}" autocapitalize="characters" placeholder="INET"></label>
+        <label>Harga Beli (Rp)<input data-i="ke" inputmode="decimal" value="${esc(KV.e)}" placeholder="244"></label>
+        <label>Gaya Trading<select data-c="gaya" data-t="s">${['Scalping', 'Daytrade', 'Swing'].map(x => `<option ${x === c.gaya ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+        <label>Mode Cut Loss<select data-i="kslm"><option value="pct" ${KV.slMode === 'pct' ? 'selected' : ''}>Persentase (%)</option><option value="price" ${KV.slMode === 'price' ? 'selected' : ''}>Harga Support Manual (Rp)</option></select></label>
+        <label>${KV.slMode === 'pct' ? 'Jarak Cut Loss (%)' : 'Harga Support / CL (Rp)'}<input data-i="kslv" inputmode="decimal" value="${esc(KV.slVal)}" placeholder="${KV.slMode === 'pct' ? '3' : '232'}"></label>
+        <label>Lot Manual (Kosongkan = Otomatis)<input data-i="kl" inputmode="numeric" value="${esc(KV.l)}" placeholder="Otomatis"></label>
+      </div>
+
+      <div class="g3" style="margin-top:8px">
+        <label>Total Modal Trading (Rp)<input data-c="modal" data-t="n" inputmode="decimal" value="${c.modal}"></label>
+        <label>Risiko per Trade (%) — Budget: ${rp(c.modal * c.rsk / 100)}<input data-c="rsk" data-t="n" inputmode="decimal" value="${c.rsk}"></label>
+        <div style="display:flex;align-items:flex-end;gap:5px">
+          ${[0.5, 1, 1.5, 2].map(v => `<button type="button" class="cp" aria-pressed="${c.rsk === v}" data-a="setrsk" data-v="${v}">${v}%</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="g3" style="margin-top:8px">
+        ${['Target TP1 (%)', 'Target TP2 (%)', 'Target TP3 (%)'].map((n, i) => `<label>${n}<input data-c="tp.${c.gaya}.${i}" data-t="n" inputmode="decimal" value="${g[i]}"></label>`).join('')}
+      </div>
+    </section>
+
+    <section class="cd">
+      <div class="ch"><h2>Hasil Kalkulasi &amp; Validasi Fraksi BEI</h2></div>
+      <div id="kout">${kout()}</div>
+    </section>
+  `;
+}
+
+function rpor() {
+  const c = D.cfg, act = D.port.filter(x => x.st === 'Aktif'), cl = closed();
+  const all = stats(cl.map(x => pnl(x.e, x.x, x.lot)));
+
+  return `
+    <section class="cd">
+      <div class="ch"><h2>Posisi Aktif (${act.length})</h2></div>
+      ${act.length ? `<div class="g2">${act.map(x => {
+        const p = D.now[x.s], r = p ? pnl(x.e, p, x.lot) : null;
+        const bep = ce(x.e * (1 + c.fb) / (1 - c.fj));
+        const w = x.e * x.lot * c.lot * (1 + c.fb) / c.modal * 100;
+        return `
+          <div class="cd" style="background:var(--sf2);margin-bottom:0">
+            <div class="ch"><h3 class="mono">${esc(x.s)} <span class="tg">${esc(x.gaya)}</span></h3><span class="mu">${fd(x.d)}</span></div>
+            ${kv('Lot · Harga Beli', `${x.lot} lot · ${nf(x.e)}`)}
+            ${kv('BEP · Cut Loss', `${nf(bep)} · <span class="rd">${x.cl ? nf(x.cl) : '-'}</span>`)}
+            ${kv('TP1 / TP2 / TP3', x.tp.length ? x.tp.map(v => nf(v)).join(' / ') : '-')}
+            ${kv('Bobot Modal', `${nf(w, 1)}%`)}
+            ${kv('Harga Kini', p ? nf(p) : 'Belum diisi')}
+            ${r === null ? '' : kv('PnL Bersih', `${rp(r)} (${pct(r / (x.e * x.lot * c.lot * (1 + c.fb)) * 100)})`, r >= 0 ? 'ok' : 'rd')}
+            <div class="row">
+              <button type="button" data-a="js" data-id="${x.id}">Jual Sebagian</button>
+              <button type="button" class="b1" data-a="tp" data-id="${x.id}">Tutup Posisi</button>
+              <button type="button" class="bx" data-a="dp" data-id="${x.id}">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join('')}</div>` : '<p class="sub">Belum ada posisi aktif. Buka kartu saham di Radar dan tekan <b>Eksekusi / Catat Beli</b>.</p>'}
+    </section>
+
+    <section class="cd">
+      <div class="ch"><h2>Statistik Jurnal &amp; Expectancy</h2></div>
+      <div class="g-kpi" style="margin-bottom:10px">
+        <div class="kp"><small>TOTAL TRADE</small><b>${all.n}</b></div>
+        <div class="kp"><small>WIN RATE</small><b class="ok">${all.wr === null ? '-' : nf(all.wr, 1) + '%'}</b></div>
+        <div class="kp"><small>PROFIT FACTOR</small><b>${typeof all.pf === 'number' ? nf(all.pf, 2) : all.pf}</b></div>
+        <div class="kp"><small>EXPECTANCY / TRADE</small><b class="${(all.ex || 0) >= 0 ? 'ok' : 'rd'}">${all.ex === null ? '-' : rp(all.ex)}</b></div>
+      </div>
+      ${cl.length ? `<div class="ow"><table><thead><tr><th>Tutup</th><th>Saham</th><th>Lot</th><th>Beli → Jual</th><th>PnL Bersih</th><th>Status</th></tr></thead><tbody>${cl.slice().sort((a, b) => (b.dx || '') > (a.dx || '') ? 1 : -1).map(x => {
+        const v = pnl(x.e, x.x, x.lot);
+        return `<tr><td>${fd(x.dx)}</td><td class="mono"><b>${esc(x.s)}</b></td><td class="mono">${x.lot}</td><td class="mono">${nf(x.e)} → ${nf(x.x)}</td><td class="mono ${v >= 0 ? 'ok' : 'rd'}">${rp(v)}</td><td>${esc(x.st)}</td></tr>`;
+      }).join('')}</tbody></table></div>` : '<p class="sub">Belum ada riwayat transaksi tertutup.</p>'}
+    </section>
+
+    <section class="cd">
+      <div class="ch"><h2>Rekap Evaluasi H+1 / H+3 / H+5 / H+10</h2></div>
+      ${hnSum()}
+    </section>
+  `;
+}
+
+function fld(l, p, m, t) {
+  return `<label>${l}<input data-c="${p}" data-t="n" data-m="${m || 1}" inputmode="decimal" value="${t}"></label>`;
+}
+
+function rset() {
+  const c = D.cfg;
+  return `
+    <section class="cd">
+      <div class="ch"><h2>Backup &amp; Pemulihan Data (Dual-Storage Aktif)</h2></div>
+      <p class="sub">Data tersimpan otomatis di <b>IndexedDB + LocalStorage</b> pada alamat GitHub Pages ini. Unduh file JSON secara berkala untuk cadangan fisik di HP.</p>
+      <div class="row">
+        <button type="button" class="b1" data-a="dljson">Unduh File .JSON Hari Ini</button>
+        <button type="button" data-a="bkc">Salin Teks JSON</button>
+        <button type="button" data-a="bkr">Pulihkan / Gabung JSON</button>
+      </div>
+      <div class="g2" style="margin-top:8px">
+        <label>Tempel Teks JSON Backup (Mendukung format lama brTerm1)<textarea id="bj" rows="3" placeholder='{"v":6,"rows":[...]}'></textarea></label>
+        <label>Atau Pilih File .json dari Memori HP<input type="file" accept=".json,application/json" data-i="fil"></label>
+      </div>
+    </section>
+
+    <section class="cd">
+      <div class="ch"><h2>Konfigurasi 23 Broker (Asing, Lokal, Ritel)</h2><button type="button" class="cp" data-a="rbr">Reset 23 Broker Default</button></div>
+      <p class="sub">Pisahkan kode broker dengan spasi. Fast-Money (<b>MG, SQ, CP</b>) otomatis dipantau untuk flag <i>WASPADA_SCALPER</i> (>45%).</p>
+      <div class="g3">
+        <label class="A">Asing / Foreign Smart Money (8)<input data-i="brl" data-k="A" value="${esc(c.br.A.join(' '))}" autocapitalize="characters"></label>
+        <label class="L">Lokal / Institusi &amp; MM (9)<input data-i="brl" data-k="L" value="${esc(c.br.L.join(' '))}" autocapitalize="characters"></label>
+        <label class="R">Ritel Dominan (6)<input data-i="brl" data-k="R" value="${esc(c.br.R.join(' '))}" autocapitalize="characters"></label>
+      </div>
+    </section>
+
+    <section class="cd">
+      <div class="ch"><h2>Parameter Skoring ICS, Likuiditas &amp; Fee</h2></div>
+      <div class="g3">
+        ${fld('Minimal Net Buy Institusi Murni (Rp)', 'amb', 1, c.amb)}
+        ${fld('Harga Min AVG Bandar (Rp)', 'pmin', 1, c.pmin)}
+        ${fld('Harga Maks AVG Bandar (Rp)', 'pmax', 1, c.pmax)}
+        ${fld('Fee Beli (%)', 'fb', 0.01, c.fb * 100)}
+        ${fld('Fee Jual (%)', 'fj', 0.01, c.fj * 100)}
+        ${fld('Porsi Maksimal Normal (%)', 'pn', 0.01, c.pn * 100)}
+        ${fld('Porsi Maksimal Defensif (%)', 'pd', 0.01, c.pd * 100)}
+        ${fld('R:R Minimal Scalping', 'rr.Scalping', 1, c.rr.Scalping)}
+        ${fld('R:R Minimal Daytrade', 'rr.Daytrade', 1, c.rr.Daytrade)}
+        ${fld('R:R Minimal Swing', 'rr.Swing', 1, c.rr.Swing)}
+        ${fld('Acuan Kedaluwarsa (Hari Bursa)', 'ra', 1, c.ra)}
+        ${fld('Batas ARA/ARB PPK (%)', 'ppkLim', 1, c.ppkLim)}
+      </div>
+      <label class="chk-row" style="margin-top:8px"><input type="checkbox" data-c="priv" data-t="b" ${c.priv ? 'checked' : ''}><span>Mode Privasi (Sembunyikan nominal Rupiah)</span></label>
+    </section>
+
+    <section class="cd">
+      <div class="ch"><h2>5 Prompt AI Siap Salin (OCR Stockbit &amp; Riset)</h2></div>
+      ${PRM.map((p, i) => `
+        <details style="margin-bottom:6px">
+          <summary>Prompt ${i + 1}: ${esc(p[0])}</summary>
+          <div class="row"><button type="button" class="cp b1" data-a="cpp" data-n="${i}">Salin Teks Prompt ${i + 1}</button></div>
+          <textarea readonly rows="6" style="margin-top:6px">${esc(p[1])}</textarea>
+        </details>
+      `).join('')}
+    </section>
+
+    <section class="cd">
+      <div class="ch"><h2>Kalender Libur Bursa BEI</h2></div>
+      <div class="row"><input type="date" id="lb" style="max-width:190px"><button type="button" data-a="lba">Tambah Tanggal Libur</button></div>
+      <div class="row">${[...D.libur].sort().map(x => `<span class="tg">${fd(x)} <button type="button" style="min-height:20px;padding:0 5px;border:0" data-a="lbd" data-d="${esc(x)}">✕</button></span>`).join('')}</div>
+    </section>
+
+    <section class="cd">
+      <div class="ch"><h2>Reset Sistem</h2></div>
+      <div class="row">
+        <button type="button" data-a="rdef">Kembalikan Pengaturan Default</button>
+        <button type="button" class="bx" data-a="rall">Hapus Semua Data</button>
+      </div>
+    </section>
+  `;
+}
+
+/* ============================================================================
+   9. CONTROLLER, MODAL DIALOG & EVENT HANDLERS
+   ============================================================================ */
+function rs() {
+  DCc.clear();
+  const map = { sum: rsum, rek: rrek, rad: rrad, kal: rkal, por: rpor, set: rset };
+  $('#v').innerHTML = (map[T] || rsum)();
+  nav();
+  bn();
+  ss();
+}
+
+function toast(m) {
+  const e = $('#ts');
+  e.textContent = m;
+  e.className = 'on';
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => e.className = '', 2600);
+}
+
+function cp(t) {
+  const fallback = () => {
+    const a = document.createElement('textarea');
+    a.value = t;
+    a.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(a);
+    a.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    a.remove();
+    toast(ok ? 'Berhasil disalin ke clipboard' : 'Gagal menyalin otomatis');
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(() => toast('Berhasil disalin ke clipboard'), fallback);
+  } else fallback();
+}
+
+function downloadJSON() {
+  D.bk = Date.now();
+  sv();
+  const jsonStr = JSON.stringify(D, null, 2);
+  const fname = `WebBandarJebs_${iso(jk())}.json`;
+  try {
+    const blob = new Blob([jsonStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast('Mengunduh ' + fname);
+  } catch (e) {
+    cp(jsonStr);
+  }
+  bn();
+}
+
+function openDrawer(s) {
+  DRW_S = s;
+  const el = $('#drw');
+  el.innerHTML = `<div class="panel">${renderDrawerContent(s)}</div>`;
+  el.className = 'on';
+}
+
+function closeDrawer() {
+  DRW_S = null;
+  $('#drw').className = '';
+}
+
+function ask(t, f, cb, okLabel) {
+  const m = $('#md');
+  m.innerHTML = `<div class="panel mb"><h3>${esc(t)}</h3>${f.map(x => x.m ? `<p class="sub">${esc(x.m)}</p>` : `<label style="margin-top:6px">${x.l}${x.o ? `<select name="${x.k}">${x.o.map(o => `<option>${esc(o)}</option>`).join('')}</select>` : `<input name="${x.k}" value="${esc(x.v == null ? '' : x.v)}" autocomplete="off">`}</label>`).join('')}<p class="er" id="me" role="alert"></p><div class="row"><button type="button" data-a="mx">Batal</button><button type="button" class="b1" data-a="mo">${esc(okLabel || 'Simpan')}</button></div></div>`;
+  m.className = 'on';
+  mcb = cb;
+}
+const mclose = () => { $('#md').className = ''; mcb = null; };
+
+function setP(o, p, v) {
+  const a = p.split('.');
+  let t = o;
+  for (let i = 0; i < a.length - 1; i++) t = t[a[i]];
+  t[a[a.length - 1]] = v;
+}
+
+function mrg(o) {
+  const isLegacy = !!o.brTerm1 || (o.v && o.v < 6);
+  const n = mig(o, isLegacy);
+  const key = r => [r.b, r.d, r.p, r.s, r.n < 0 ? 'S' : 'B'].join('|');
+  const k = new Map(D.rows.map(r => [key(r), r]));
+  for (const r of n.rows) k.set(key(r), r);
+  D.rows = [...k.values()];
+
+  const ids = new Set(D.port.map(x => x.id));
+  for (const x of n.port) if (!ids.has(x.id)) D.port.push(x);
+
+  for (const f of ['ppk', 'sop', 'ref', 'hist', 'pc', 'pcd', 'nt', 'sek', 'now', 'ohl', 'cf']) {
+    if (n[f] && typeof n[f] === 'object') D[f] = { ...D[f], ...n[f] };
+  }
+  D.libur = [...new Set([...D.libur, ...n.libur])];
+  BMc = null;
+}
+
+const A = {
+  go(b) { T = b.dataset.t; rs(); window.scrollTo(0, 0); },
+  th() { D.cfg.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; thm(); sv(); },
+  dljson() { downloadJSON(); },
+  undo() {
+    try {
+      const a = JSON.parse(localStorage.getItem('bandarJebs_snap') || '[]');
+      if (!a.length) return toast('Tidak ada riwayat untuk di-undo');
+      const s = a.shift();
+      D = mig(JSON.parse(s.d));
+      BMc = null;
+      localStorage.setItem('bandarJebs_snap', JSON.stringify(a));
+      sv(); thm(); rs();
+      toast('Diurungkan: ' + s.l);
+    } catch (e) { toast('Gagal undo'); }
+  },
+  ih(b) { D.ihsg = b.dataset.v; D.ihd = iso(nowx().w); sv(); rs(); },
+  ctoh() {
+    RK.txt = `Broker AK 1 hari ${RK.d}\nBeli\nINET | Lot: 48,5K | Avg: 244\nBUVA | Lot: 32,0K | Avg: 118\nJual\nBRPT | Lot: 15,0K | Avg: 780\nBroker XL 1 hari ${RK.d}\nJual\nINET | Lot: 38,0K | Avg: 245`;
+    rs();
+  },
+  rclr() { RK.txt = ''; RK.res = null; rs(); },
+  rpv() { RK.res = prs(RK.txt, { b: RK.b.toUpperCase(), d: RK.d, p: RK.p }); $('#pv').innerHTML = pvh(); },
+  ab(b) {
+    const k = b.dataset.k, c = b.dataset.b;
+    for (const x of ['A', 'L', 'R']) D.cfg.br[x] = D.cfg.br[x].filter(y => y !== c);
+    D.cfg.br[k].push(c);
+    BMc = null; sv(); A.rpv();
+  },
+  rsv() {
+    const r = RK.res;
+    if (!r || !r.ok.length) return;
+    snap('Simpan data broker');
+    const key = x => [x.b, x.d, x.p, x.s, x.n < 0 ? 'S' : 'B'].join('|');
+    const m = new Map(D.rows.map(x => [key(x), x]));
+    for (const x of r.ok) m.set(key(x), x);
+    D.rows = [...m.values()];
+    RK.res = null; RK.txt = '';
+    sv(); rs();
+    toast(r.ok.length + ' baris berhasil disimpan');
+  },
+  deldt(b) {
+    const d = b.dataset.d, p = b.dataset.p;
+    ask(`Hapus data ${fd(d)} (${p})?`, [{ m: 'Semua baris broker pada tanggal & periode ini akan dihapus.' }], () => {
+      snap('Hapus tanggal ' + d);
+      D.rows = D.rows.filter(r => !(r.d === d && r.p === p));
+      sv(); rs();
+    }, 'Hapus');
+  },
+  fc(b) {
+    FC = b.dataset.v;
+    $('#rl').innerHTML = rlist();
+    document.querySelectorAll('[data-a=fc]').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === FC));
+  },
+  cps() {
+    const l = RC.pure.filter(e => e.ok).map(e => e.s);
+    l.length ? cp(l.join(' ')) : toast('Belum ada saham SIAP MASUK');
+  },
+  hpx() {
+    const r = ph($('#hp').value);
+    r.ok.forEach(x => setHK(x.s, x.p, x.pc));
+    DCc.clear(); sv();
+    if (r.ok.length) {
+      RC = radar();
+      $('#rl').innerHTML = rlist();
+    }
+    $('#hpr').innerHTML = `<p class="ok" style="margin:6px 0 0">✓ ${r.ok.length} harga watchlist diperbarui</p>` +
+      (r.rj.length ? `<p class="rd" style="margin:4px 0 0">✗ ${r.rj.length} baris tidak dikenali</p>` : '');
+  },
+  opd(b) { openDrawer(b.dataset.s); },
+  cldrw() { closeDrawer(); },
+  tokal(b) {
+    const s = b.dataset.s;
+    const e = RC && RC.list.find(x => x.s === s);
+    KV.k = s;
+    KV.e = String(D.now[s] || (e ? Math.round(e.AB) : ''));
+    if (e && e.AB > 0) {
+      KV.slMode = 'price';
+      KV.slVal = String(zn(e.AB).cl);
+    }
+    closeDrawer();
+    T = 'kal'; rs();
+  },
+  beli(b) {
+    const s = b.dataset.s, e = RC.list.find(x => x.s === s), d = dec(e), c = D.cfg;
+    const go = () => {
+      const g = c.tp[c.gaya];
+      const slPriceDefault = e && e.AB > 0 ? zn(e.AB).cl : '';
+      ask('Catat Pembelian ' + s, [
+        { m: d.ok && d.r && !d.r.er ? `Saran sistem: CL ${nf(d.r.CL)}, TP1 ${nf(d.r.tp[0])}, Lot Ideal ${d.r.ideal}` : 'Periksa harga entry & lot sebelum menyimpan ke Portofolio.' },
+        { k: 'h', l: 'Harga Beli (Rp)', v: D.now[s] || (e ? Math.round(e.AB) : '') },
+        { k: 'l', l: 'Jumlah Lot', v: d.r && !d.r.er && d.r.ideal > 0 ? d.r.ideal : '1' },
+        { k: 'cl', l: 'Harga Cut Loss (Rp)', v: slPriceDefault }
+      ], v => {
+        const eh = normNum(v.h), lt = v.l.trim(), clp = normNum(v.cl);
+        if (!(eh > 0)) return 'Harga beli harus > 0';
+        if (!/^[1-9]\d*$/.test(lt)) return 'Lot harus bilangan bulat ≥ 1';
+        const r = calc({ modal: c.modal, e: eh, rsk: c.rsk, slMode: clp > 0 && clp < eh ? 'price' : 'pct', slPrice: clp, cl: g[3], tp: g.slice(0, 3), lot: lt, kode: s });
+        if (r.er) return r.er[0];
+        snap('Beli ' + s);
+        D.port.push({ id: uid(), s, e: r.E, lot: r.lot, tp: r.tp, cl: r.CL, gaya: c.gaya, d: iso(jk()), st: 'Aktif' });
+        D.ref[s] = { ...(D.ref[s] || {}), bought: 1, bp: r.E, d: (D.ref[s] && D.ref[s].d) || RC.ds[0] };
+        sv(); closeDrawer(); rs();
+        toast(s + ' masuk ke Portofolio Aktif');
+      }, 'Simpan Posisi');
+    };
+    if (e && e.WASPADA_SCALPER) {
+      ask('⚠ Peringatan Radar Volatilitas', [{ m: `${s} didominasi Fast-Money (MG/SQ/CP ${nf(e.FMratio * 100, 1)}%). Saham jenis ini rawan Guyuran / ARB mendadak. Tetap lanjut?` }], () => setTimeout(go, 0), 'Tetap Catat');
+    } else {
+      go();
+    }
+  },
+  setrsk(b) { D.cfg.rsk = +b.dataset.v; sv(); rs(); },
+  js(b) {
+    const x = D.port.find(y => y.id === b.dataset.id);
+    ask('Jual Sebagian ' + x.s, [
+      { k: 'l', l: 'Lot Terjual (maks ' + x.lot + ')', v: '' },
+      { k: 'h', l: 'Harga Jual (Rp)', v: D.now[x.s] || '' }
+    ], v => {
+      const l = v.l.trim(), h = normNum(v.h);
+      if (!/^[1-9]\d*$/.test(l) || +l > x.lot) return 'Lot harus 1 s.d. ' + x.lot;
+      if (!(h > 0)) return 'Harga jual harus > 0';
+      snap('Jual sebagian ' + x.s);
+      if (+l === x.lot) { x.st = 'Tutup Manual'; x.x = h; x.dx = iso(jk()); }
+      else { D.port.push({ id: uid(), s: x.s, e: x.e, lot: +l, x: h, st: 'Jual Sebagian', d: x.d, dx: iso(jk()), gaya: x.gaya }); x.lot -= +l; }
+      sv(); rs(); toast('Transaksi dicatat ke Jurnal');
+    }, 'Catat');
+  },
+  tp(b) {
+    const x = D.port.find(y => y.id === b.dataset.id);
+    ask('Tutup Posisi ' + x.s, [
+      { k: 'h', l: 'Harga Jual (Rp)', v: D.now[x.s] || '' },
+      { k: 't', l: 'Alasan Penutupan', o: ['Hit TP1', 'Hit TP2', 'Hit TP3', 'Kena Cut Loss', 'Tutup Manual'] }
+    ], v => {
+      const h = normNum(v.h);
+      if (!(h > 0)) return 'Harga jual harus > 0';
+      snap('Tutup ' + x.s);
+      x.st = v.t; x.x = h; x.dx = iso(jk());
+      sv(); rs(); toast('Posisi ditutup');
+    }, 'Tutup Posisi');
+  },
+  dp(b) {
+    const x = D.port.find(y => y.id === b.dataset.id);
+    ask('Hapus Posisi ' + x.s + '?', [{ m: 'Posisi akan dihapus tanpa masuk ke jurnal.' }], () => {
+      snap('Hapus posisi ' + x.s);
+      D.port = D.port.filter(y => y.id !== x.id);
+      sv(); rs();
+    }, 'Hapus');
+  },
+  bkc() { D.bk = Date.now(); sv(); const j = JSON.stringify(D); const t = $('#bj'); if (t) t.value = j; cp(j); bn(); },
+  bkr() {
+    try {
+      const o = JSON.parse($('#bj').value);
+      if (!o || typeof o !== 'object') throw 0;
+      snap('Pulihkan JSON');
+      mrg(o); sv(); rs();
+      toast('Data berhasil digabung & dimigrasi');
+    } catch (e) { toast('Format JSON tidak valid'); }
+  },
+  rbr() {
+    D.cfg.br = { A: [...BR_DEFAULT.A], L: [...BR_DEFAULT.L], R: [...BR_DEFAULT.R] };
+    BMc = null; sv(); rs(); toast('23 Broker dikembalikan ke konfigurasi standar');
+  },
+  rdef() {
+    ask('Kembalikan Pengaturan Default?', [{ m: 'Data transaksi & broker tersimpan tidak akan dihapus.' }], () => {
+      snap('Reset pengaturan');
+      D.cfg = DEF().cfg; BMc = null; sv(); thm(); rs();
+    }, 'Reset');
+  },
+  rall() {
+    ask('Hapus Semua Data Permanen?', [{ k: 't', l: 'Ketik HAPUS untuk konfirmasi' }], v => {
+      if (v.t !== 'HAPUS') return 'Ketik HAPUS dengan huruf kapital';
+      snap('Reset semua data');
+      D = DEF(); BMc = null; sv(); thm(); rs();
+    }, 'Hapus Semua');
+  },
+  mok() { D.cfg.modalOk = 1; sv(); rs(); },
+  cpp(b) { cp(PRM[b.dataset.n][1]); },
+  sopr() { D.sop = { d: lbd() }; sv(); rs(); },
+  lba() { const v = $('#lb').value; if (!v) return toast('Pilih tanggal'); if (!D.libur.includes(v)) { D.libur.push(v); sv(); } rs(); },
+  lbd(b) { D.libur = D.libur.filter(x => x !== b.dataset.d); sv(); rs(); },
+  sks() {
+    const c = $('#kc').value.toUpperCase().trim(), n = $('#kn').value.trim();
+    if (!/^[A-Z]{4}$/.test(c) || !n) return toast('Isi kode 4 huruf & nama sektor');
+    D.sek[c] = n; sv(); rs(); toast('Sektor disimpan');
+  },
+  mx: mclose,
+  mo() {
+    const m = $('#md'), v = {};
+    m.querySelectorAll('[name]').forEach(i => v[i.name] = i.value);
+    const r = mcb && mcb(v);
+    if (typeof r === 'string') $('#me').textContent = r;
+    else mclose();
+  }
+};
+
+function thm() {
+  document.documentElement.dataset.theme = D.cfg.theme || 'dark';
+}
+
+document.addEventListener('click', e => {
+  if (e.target.id === 'drw') return closeDrawer();
+  if (e.target.id === 'md') return mclose();
+  const b = e.target.closest('[data-a]');
+  if (b && A[b.dataset.a]) A[b.dataset.a](b);
+});
+
+document.addEventListener('input', e => {
+  const el = e.target, i = el.dataset.i;
+  if (!i) return;
+  const s = el.dataset.s;
+
+  if (i === 'kk' || i === 'ke' || i === 'kl' || i === 'kslv') {
+    const map = { kk: 'k', ke: 'e', kl: 'l', kslv: 'slVal' };
+    KV[map[i]] = el.value;
+    const ko = $('#kout');
+    if (ko) ko.innerHTML = kout();
+  } else if (i === 'rb') RK.b = el.value;
+  else if (i === 'rd') RK.d = el.value;
+  else if (i === 'rp') RK.p = el.value;
+  else if (i === 'rtx') RK.txt = el.value;
+  else if (i === 'fq') {
+    FQ = el.value.trim();
+    clearTimeout(rlist.t);
+    rlist.t = setTimeout(() => { const rl = $('#rl'); if (rl) rl.innerHTML = rlist(); }, 120);
+  } else if (i === 'hk') {
+    const v = el.value.trim() === '' ? 0 : normNum(el.value);
+    setHK(s, isFinite(v) ? v : 0);
+    sv();
+    if (DRW_S === s) $('#drw').innerHTML = `<div class="panel">${renderDrawerContent(s)}</div>`;
+    if (T === 'rad') { const rl = $('#rl'); if (rl) rl.innerHTML = rlist(); }
+  } else if (i === 'pcx') {
+    const v = normNum(el.value);
+    if (isFinite(v) && v > 0) { D.pc[s] = v; D.pcd[s] = iso(nowx().w); }
+    else { delete D.pc[s]; delete D.pcd[s]; }
+    sv();
+  } else if (i === 'oh') {
+    const k = el.dataset.k, v = normNum(el.value), td = iso(nowx().w);
+    let r = D.ohl[s];
+    if (!r || r.d !== td) r = D.ohl[s] = { d: td };
+    if (isFinite(v) && v > 0) r[k] = v; else delete r[k];
+    sv();
+  } else if (i === 'hn') {
+    const k = el.dataset.k, v = normNum(el.value);
+    const eObj = RC && RC.list.find(x => x.s === s);
+    let r = D.ref[s];
+    if (!r) r = D.ref[s] = { bought: 0, d: (RC && RC.ds[0]) || iso(jk()), b: eObj ? eObj.AB : 0 };
+    r.h = r.h || {};
+    if (isFinite(v) && v > 0) r.h[k] = v; else delete r.h[k];
+    sv();
+    const n = hnNet(r.bp || (r.z && r.z.tg) || r.b, r.h[k]);
+    const sp = document.getElementById('hr-' + s + '-' + k);
+    if (sp) { sp.textContent = n === null ? '' : pct(n); sp.className = 'mono ' + (n === null ? '' : n >= 0 ? 'ok' : 'rd'); }
+  }
+});
+
+document.addEventListener('change', e => {
+  const el = e.target, c = el.dataset.c, i = el.dataset.i;
+  if (i === 'kslm') {
+    KV.slMode = el.value;
+    KV.slVal = el.value === 'pct' ? String(D.cfg.tp[D.cfg.gaya][3]) : '';
+    rs();
+    return;
+  }
+  if (c) {
+    let v;
+    if (el.dataset.t === 'b') v = el.checked ? 1 : 0;
+    else if (el.dataset.t === 's') v = el.value;
+    else {
+      v = normNum(el.value);
+      if (!isFinite(v) || (v < 0 && !/^gate\.(fall|drop)$/.test(c))) return rs();
+      v = v * (+el.dataset.m || 1);
+    }
+    setP(D.cfg, c, v);
+    if (c === 'modal') D.cfg.modalOk = 0;
+    sv(); rs();
+  } else if (el.dataset.ppk !== undefined) {
+    const q = el.dataset.ppk;
+    if (el.checked) D.ppk[q] = 1; else delete D.ppk[q];
+    sv();
+    if (DRW_S === q) openDrawer(q);
+  } else if (el.dataset.cf !== undefined) {
+    const [q, n] = el.dataset.cf.split(':'), td = iso(nowx().w);
+    let r = D.cf[q];
+    if (!r || r.d !== td) r = D.cf[q] = { d: td, k: [0, 0, 0, 0] };
+    r.k[+n] = el.checked ? 1 : 0;
+    sv();
+    if (DRW_S === q) openDrawer(q);
+  } else if (el.dataset.sop !== undefined) {
+    D.sop[el.dataset.sop] = el.checked;
+    sv();
+  } else if (i === 'brl') {
+    const k = el.dataset.k;
+    const l = [...new Set(el.value.toUpperCase().split(/[\s,]+/).filter(x => /^[A-Z]{2,3}$/.test(x)))];
+    for (const x of ['A', 'L', 'R']) if (x !== k) D.cfg.br[x] = D.cfg.br[x].filter(y => !l.includes(y));
+    D.cfg.br[k] = l;
+    BMc = null; sv(); rs();
+  } else if (i === 'fil' && el.files[0]) {
+    const f = new FileReader();
+    f.onload = () => { $('#bj').value = f.result; toast('File JSON dibaca. Tekan Pulihkan / Gabung JSON'); };
+    f.readAsText(el.files[0]);
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if ($('#md').className === 'on') mclose();
+    else if ($('#drw').className === 'on') closeDrawer();
+  }
+});
+
+function tick() {
+  const d = jk(), jt = $('#jt'), ck = $('#ck');
+  if (jt) jt.textContent = jam().t;
+  if (ck) ck.textContent = [d.getHours(), d.getMinutes(), d.getSeconds()].map(x => String(x).padStart(2, '0')).join(':') + ' WIB';
+}
+
+/* ============================================================================
+   10. SUITE PENGUJIAN OTOMATIS (?debug=1)
+   ============================================================================ */
+function selfTest() {
+  const out = [], t = (n, c) => out.push([n, !!c]);
+  const sc = D.cfg;
+  const K0 = {};
+  ['rows', 'now', 'pc', 'pcd', 'nt', 'ohl', 'cf', 'ref', 'ppk', 'ihsg', 'ihd', 'port'].forEach(k => K0[k] = D[k]);
+  TESTING = true;
+  D.cfg = DEF().cfg;
+  BMc = null;
+
+  try {
+    // 1. Validasi tepat 23 broker tanpa duplikat
+    const allBr = [...D.cfg.br.A, ...D.cfg.br.L, ...D.cfg.br.R];
+    t('1. Tepat 23 broker & 0 duplikat', allBr.length === 23 && new Set(allBr).size === 23);
+    t('2. Kategori Asing/Lokal/Ritel sesuai', bc('XA') === 'A' && bc('AZ') === 'L' && bc('HP') === 'L' && bc('YP') === 'R' && bc('KK') === 'R');
+
+    // 3. Fraksi BEI & ARA/ARB
+    t('3. Fraksi harga BEI', [199, 200, 499, 500, 1999, 2000, 4999, 5000].map(tk).join(',') === '1,2,2,5,5,10,10,25');
+    t('4. ARA/ARB BEI 2026', lim(182, '2026-12-03').ara === 244 && lim(182, '2026-12-03').arb === 170);
+
+    // 5. Kalkulator Hybrid (Persen vs Support Manual + Peringatan 0 Lot)
+    const cPct = calc({ modal: 5e6, e: 1000, rsk: 1, slMode: 'pct', cl: 3, tp: [4, 8, 12] });
+    t('5. Kalkulator SL Persen (CL=970, Lot=14)', cPct.CL === 970 && cPct.ideal === 14 && Math.abs(cPct.rr[1] - 2.234) < 0.01);
+    const cSup = calc({ modal: 1e7, e: 250, rsk: 1, slMode: 'price', slPrice: 238, tp: [4, 8, 12] });
+    t('6. Kalkulator SL Support Manual (238)', cSup.CL === 238 && cSup.ideal === 78);
+    const cZero = calc({ modal: 5e5, e: 500, rsk: 1, slMode: 'pct', cl: 5, tp: [5, 10, 15] });
+    t('7. Peringatan modal kecil = 0 lot', cZero.ideal === 0 && cZero.w.length > 0);
+
+    // 8. Pengujian Rumus Kuantitatif DeepSeek (ICS, CR2, Edge, Scalper Flag, BSJP vs Swing)
+    D.port = []; D.ref = {}; D.pc = {}; D.pcd = {}; D.ohl = {}; D.cf = {}; D.ppk = {};
+    D.ihsg = 'hijau'; D.ihd = '2026-12-08';
+
+    // Kasus A: Akumulasi Institusi Murni kuat (AK + BK >= 1M, CR2=100%, Ritel jual 1M, Harga di AVG -> BSJP)
+    D.rows = [
+      { b: 'AK', d: '2026-12-08', p: '1D', s: 'AAAA', n: 30000, px: 200 }, // +600jt
+      { b: 'BK', d: '2026-12-08', p: '1D', s: 'AAAA', n: 30000, px: 200 }, // +600jt -> NI = 1.2M
+      { b: 'YP', d: '2026-12-08', p: '1D', s: 'AAAA', n: -60000, px: 200 } // Ritel jual 1.2M
+    ];
+    D.now = { AAAA: 200 }; D.nt = { AAAA: Date.now() };
+    RCm = null;
+    const rA = radar().list.find(x => x.s === 'AAAA');
+    // L=30, C=20, R=20, B=15, K=5 (S=1) => ICS = 90 (Grade A+), Signal = BSJP
+    t('8. Rumus DeepSeek ICS=90 (Grade A+) & Label BSJP', rA && rA.ICS === 90 && rA.grade === 'A+' && rA.signalLabel === 'BSJP' && rA.quantStatus === 'SIAP MASUK');
+
+    // Kasus B: Dominasi Fast-Money MG/SQ/CP > 45% -> WASPADA_SCALPER -> Radar Volatilitas
+    D.rows = [
+      { b: 'AK', d: '2026-12-08', p: '1D', s: 'TRIN', n: 30000, px: 200 }, // +600jt
+      { b: 'MG', d: '2026-12-08', p: '1D', s: 'TRIN', n: 40000, px: 200 }, // +800jt (FMratio = 800/1400 = 57.1% > 45%)
+      { b: 'XL', d: '2026-12-08', p: '1D', s: 'TRIN', n: -50000, px: 200 }
+    ];
+    D.now = { TRIN: 200 };
+    RCm = null;
+    const rB = radar().list.find(x => x.s === 'TRIN');
+    t('9. Blokir Scalper MG/SQ/CP >45% ke Radar Volatilitas', rB && rB.WASPADA_SCALPER === true && rB.quantStatus === 'Radar Volatilitas' && rB.ok === false);
+
+    // Kasus C: Akumulasi 2 hari berturut-turut -> Label Swing
+    D.rows = [
+      { b: 'AK', d: '2026-12-07', p: '1D', s: 'SWNG', n: 30000, px: 200 },
+      { b: 'CC', d: '2026-12-08', p: '1D', s: 'SWNG', n: 30000, px: 200 },
+      { b: 'PD', d: '2026-12-08', p: '1D', s: 'SWNG', n: -30000, px: 200 }
+    ];
+    D.now = { SWNG: 200 };
+    RCm = null;
+    const rC = radar().list.find(x => x.s === 'SWNG');
+    t('10. Streak 2 hari berturut-turut -> Label Swing', rC && rC.S === 2 && rC.signalLabel === 'Swing');
+
+    // Kasus D: Gate NI < 500jt -> ICS = 0
+    D.rows = [
+      { b: 'AK', d: '2026-12-08', p: '1D', s: 'KECL', n: 10000, px: 200 } // 200jt < 500jt
+    ];
+    RCm = null;
+    const rD = radar().list.find(x => x.s === 'KECL');
+    t('11. Gate NI < Rp500 Juta -> ICS = 0', rD && rD.ICS === 0 && rD.quantStatus === 'TUNGGU');
+
+    // 12. Parser & Migrasi Backup Lama brTerm1
+    const pTest = prs('Broker AK 1 hari 08-12-2026\nBeli\nINET | Lot: 4,5K | Avg: 244\nJual\nBRPT | Lot: 2K | Avg: 780', {});
+    t('12. Parser teks Stockbit (Beli + / Jual -)', pTest.ok.length === 2 && pTest.ok[0].n === 4500 && pTest.ok[1].n === -2000);
+    const migOld = mig({ v: 5, rows: [{ b: 'AK', d: '2026-12-01', p: '1D', s: 'BBCA', n: 10, px: 9000 }], cfg: { br: { A: ['YP'], L: [], R: [] } } }, true);
+    t('13. Migrasi brTerm1 & pembaruan 23 broker', migOld.v === 6 && migOld.rows.length === 1 && migOld.cfg.br.R.includes('YP'));
+  } catch (err) {
+    t('Error tak terduga: ' + err.message, false);
+  }
+
+  NOWO = null;
+  for (const k in K0) D[k] = K0[k];
+  D.cfg = sc;
+  BMc = null; RCm = null; DCc.clear();
+  TESTING = false;
+  return out;
+}
+
+/* ============================================================================
+   11. BOOTSTRAP APLIKASI & SINKRONISASI INDEXEDDB
+   ============================================================================ */
+(async function bootTerminal() {
+  thm();
+  rs();
+  tick();
+  setInterval(tick, 1000);
+
+  // Sinkronisasi asinkron dengan IndexedDB saat startup
+  const idbData = await idbGet('main');
+  if (idbData && Array.isArray(idbData.rows)) {
+    const m = mig(idbData, false);
+    if (m.rows.length > D.rows.length || (m._ts || 0) > (D._ts || 0)) {
+      D = m;
+      BMc = null; RCm = null;
+      thm();
+      rs();
+    }
+  }
+  // Pastikan kedua storage (IndexedDB & LocalStorage) tersinkron
+  if (hasData()) flushNow();
+
+  if (/[?&]debug=1/.test(location.search)) {
+    const o = selfTest();
+    const f = o.filter(x => !x[1]).length;
+    $('#v').insertAdjacentHTML('afterbegin', `
+      <section class="cd" style="border-color:${f ? 'var(--dn)' : 'var(--up)'}">
+        <div class="ch"><h2>Self-Test Diagnostik Web Bandar Jebs</h2><span class="tg ${f ? 'rd' : 'ok'}">${f ? f + ' GAGAL' : '✓ ' + o.length + '/' + o.length + ' LULUS'}</span></div>
+        ${o.map(x => `<div class="kv"><span>${esc(x[0])}</span><b class="${x[1] ? 'ok' : 'rd'}">${x[1] ? '✓ LULUS' : '✗ GAGAL'}</b></div>`).join('')}
+      </section>
+    `);
+  }
+})();
+</script>
+</body>
+</html>
